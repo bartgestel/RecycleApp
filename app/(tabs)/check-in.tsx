@@ -1,5 +1,3 @@
-import { Placeholder } from '@/ui';
+import { CheckInScreen } from '@/features/crew/CheckInScreen';
 
-export default function CheckInScreen() {
-  return <Placeholder title="Check in" />;
-}
+export default CheckInScreen;

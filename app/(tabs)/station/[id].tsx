@@ -1,5 +1,3 @@
-import { Placeholder } from '@/ui';
+import { StationScreen } from '@/features/station/StationScreen';
 
-export default function StationScreen() {
-  return <Placeholder title="Station" />;
-}
+export default StationScreen;

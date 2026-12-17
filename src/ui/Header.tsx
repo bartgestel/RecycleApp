@@ -1,4 +1,4 @@
-import { ArrowLeft } from 'lucide-react-native';
+import { ChevronLeft } from 'lucide-react-native';
 import type { ReactNode } from 'react';
 import { StyleSheet, View } from 'react-native';
 import { router, type Href } from 'expo-router';
@@ -35,7 +35,7 @@ export function Header({ title, back, right, onTitleLongPress }: Props) {
           accessibilityLabel="Back"
           style={styles.back}
         >
-          <Icon icon={ArrowLeft} size={22} />
+          <Icon icon={ChevronLeft} size={22} />
         </PressableScale>
       ) : null}
       <Text

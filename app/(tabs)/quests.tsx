@@ -1,5 +1,3 @@
-import { Placeholder } from '@/ui';
+import { QuestsScreen } from '@/features/crew/QuestsScreen';
 
-export default function QuestsScreen() {
-  return <Placeholder title="Quests" />;
-}
+export default QuestsScreen;

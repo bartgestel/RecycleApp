@@ -1,5 +1,3 @@
-import { Placeholder } from '@/ui';
+import { StaffScanScreen } from '@/features/staff/StaffScanScreen';
 
-export default function StaffScanScreen() {
-  return <Placeholder title="Staff scan" />;
-}
+export default StaffScanScreen;

@@ -45,13 +45,8 @@ export function Card({
       <View
         style={[
           styles.content,
-          {
-            backgroundColor: bg,
-            borderRadius: rounded,
-            paddingVertical: padding,
-            paddingHorizontal: padding,
-          },
-          contentStyle,
+          { backgroundColor: bg, borderRadius: rounded },
+          resolvePadding(padding, contentStyle),
         ]}
       >
         {children}
@@ -79,6 +74,25 @@ export function Card({
       {body}
     </View>
   );
+}
+
+/**
+ * Merges the padding prop with contentStyle so any padding key in contentStyle wins.
+ * Longhand keys always beat the shorthand in React Native, so the shorthand is expanded here.
+ */
+function resolvePadding(padding: number, contentStyle: StyleProp<ViewStyle>): ViewStyle {
+  const {
+    padding: p,
+    paddingVertical,
+    paddingHorizontal,
+    ...rest
+  } = StyleSheet.flatten(contentStyle) ?? {};
+  const base = p ?? padding;
+  return {
+    paddingVertical: paddingVertical ?? base,
+    paddingHorizontal: paddingHorizontal ?? base,
+    ...rest,
+  };
 }
 
 const styles = StyleSheet.create({

@@ -4,10 +4,9 @@ import { View } from 'react-native';
 
 import { useMe, useWallet } from '@/data/queries';
 import { colors } from '@/theme';
-import { Button, Card, Screen, SectionTitle, Text } from '@/ui';
+import { Button, Card, EmptyCard, ErrorCard, LoadingCard, Screen, SectionTitle, Text } from '@/ui';
 import { BraceletCard } from './BraceletCard';
 import { BraceletSheet } from './BraceletSheet';
-import { InlineNote } from './InlineNote';
 import { TransactionRow } from './TransactionRow';
 import { WalletHeader } from './WalletHeader';
 import { WalletTabs } from './WalletTabs';
@@ -62,11 +61,14 @@ export function MuntenScreen() {
 
       <SectionTitle>Recent</SectionTitle>
       {wallet.isError ? (
-        <InlineNote>Could not refresh your wallet. Showing the last known balance.</InlineNote>
+        <ErrorCard
+          message="Could not refresh your wallet. Showing the last known balance."
+          onRetry={() => void wallet.refetch()}
+        />
       ) : null}
-      {wallet.isPending ? <InlineNote>Loading your wallet.</InlineNote> : null}
+      {wallet.isPending ? <LoadingCard label="Loading your wallet" /> : null}
       {wallet.data && recent.length === 0 ? (
-        <InlineNote>No Munten spent or earned yet.</InlineNote>
+        <EmptyCard title="No Munten spent or earned yet." />
       ) : null}
       {recent.map((t) => (
         <TransactionRow key={t.id} transaction={t} />

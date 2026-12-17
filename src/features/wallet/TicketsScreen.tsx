@@ -5,9 +5,8 @@ import { festivalEnded } from '@/domain/clock';
 import { rules } from '@/domain/rules';
 import { useWallet } from '@/data/queries';
 import { colors } from '@/theme';
-import { Card, Icon, IconBox, Row, Screen, Text } from '@/ui';
+import { Card, EmptyCard, ErrorCard, Icon, IconBox, LoadingCard, Row, Screen, Text } from '@/ui';
 import { BraceletCard } from './BraceletCard';
-import { InlineNote } from './InlineNote';
 import { TransactionRow } from './TransactionRow';
 import { WalletHeader } from './WalletHeader';
 import { WalletTabs } from './WalletTabs';
@@ -35,7 +34,7 @@ export function TicketsScreen() {
         />
       ) : null}
 
-      <Card bg={colors.yellow} padding={0} contentStyle={{ padding: 16, gap: 6 }}>
+      <Card bg={colors.yellow} padding={16} contentStyle={{ gap: 6 }}>
         <Text variant="small">{`${rules.draw.day} draw, ${rules.draw.time}`.toUpperCase()}</Text>
         <Text variant="stat" size={30}>
           {wallet.data ? entriesLabel(wallet.data.tickets) : '... entries'}
@@ -44,11 +43,14 @@ export function TicketsScreen() {
       </Card>
 
       {wallet.isError ? (
-        <InlineNote>Could not refresh your tickets. Showing the last known entries.</InlineNote>
+        <ErrorCard
+          message="Could not refresh your tickets. Showing the last known entries."
+          onRetry={() => void wallet.refetch()}
+        />
       ) : null}
-      {wallet.isPending ? <InlineNote>Loading your tickets.</InlineNote> : null}
+      {wallet.isPending ? <LoadingCard label="Loading your tickets" /> : null}
       {wallet.data && tickets.length === 0 ? (
-        <InlineNote>Hand in a full trash bag or ashtray to earn your first ticket.</InlineNote>
+        <EmptyCard title="Hand in a full trash bag or ashtray to earn your first ticket." />
       ) : null}
       {tickets.map((t) => (
         <TransactionRow key={t.id} transaction={t} />

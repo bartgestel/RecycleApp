@@ -2,8 +2,7 @@ import { useState } from 'react';
 
 import { useClaimMutation, useMe, useRewards, useWallet } from '@/data/queries';
 import { colors } from '@/theme';
-import { Card, Screen, Text } from '@/ui';
-import { InlineNote } from './InlineNote';
+import { Card, ErrorCard, LoadingCard, Screen, Text } from '@/ui';
 import { RewardCard } from './RewardCard';
 import { WalletHeader } from './WalletHeader';
 import { WalletTabs } from './WalletTabs';
@@ -37,12 +36,18 @@ export function RewardsScreen() {
         </Card>
       ) : null}
       {claim.isError ? (
-        <InlineNote>That did not work. Your balance has not changed.</InlineNote>
+        <ErrorCard message="That did not work. Your balance has not changed." />
       ) : null}
       {wallet.isError || rewards.isError ? (
-        <InlineNote>Could not refresh rewards. Try again in a moment.</InlineNote>
+        <ErrorCard
+          message="Could not refresh rewards."
+          onRetry={() => {
+            void wallet.refetch();
+            void rewards.refetch();
+          }}
+        />
       ) : null}
-      {wallet.isPending || rewards.isPending ? <InlineNote>Loading rewards.</InlineNote> : null}
+      {wallet.isPending || rewards.isPending ? <LoadingCard label="Loading rewards" /> : null}
 
       {views.map((v) => (
         <RewardCard

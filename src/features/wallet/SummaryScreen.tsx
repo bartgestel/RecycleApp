@@ -5,9 +5,20 @@ import { View } from 'react-native';
 import { ordinal } from '@/domain/rules';
 import { useSummary } from '@/data/summaryQueries';
 import { colors } from '@/theme';
-import { Button, Card, Header, IconBox, Pill, ProgressBar, Screen, StatTile, Text } from '@/ui';
+import {
+  Button,
+  Card,
+  ErrorCard,
+  Header,
+  IconBox,
+  LoadingCard,
+  Pill,
+  ProgressBar,
+  Screen,
+  StatTile,
+  Text,
+} from '@/ui';
 import { Centered } from './Centered';
-import { InlineNote } from './InlineNote';
 import { formatCount, percent } from './format';
 import type { FestivalSummary } from '@/domain/summary';
 
@@ -110,9 +121,9 @@ export function SummaryScreen() {
       }
     >
       {summary.isError && !summary.data ? (
-        <InlineNote>Could not load your summary. Try again in a moment.</InlineNote>
+        <ErrorCard message="Could not load your summary." onRetry={() => void summary.refetch()} />
       ) : null}
-      {summary.isPending ? <InlineNote>Loading your summary.</InlineNote> : null}
+      {summary.isPending ? <LoadingCard label="Loading your summary" /> : null}
       {summary.data ? <SummaryBody data={summary.data} /> : null}
     </Screen>
   );

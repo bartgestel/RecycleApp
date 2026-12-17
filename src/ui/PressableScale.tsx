@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useState } from 'react';
 import {
   AccessibilityInfo,
   Animated,
@@ -32,7 +32,7 @@ function useReducedMotion(): boolean {
 
 /** Pressable with the single allowed motion: a 120ms press scale (off with reduced motion). */
 export function PressableScale({ style, children, onPressIn, onPressOut, ...rest }: Props) {
-  const scale = useRef(new Animated.Value(1)).current;
+  const [scale] = useState(() => new Animated.Value(1));
   const reduced = useReducedMotion();
 
   const animateTo = (value: number) => {

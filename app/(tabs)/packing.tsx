@@ -1,5 +1,3 @@
-import { Placeholder } from '@/ui';
+import { PackingScreen } from '@/features/travel/PackingScreen';
 
-export default function PackingScreen() {
-  return <Placeholder title="Pack list" />;
-}
+export default PackingScreen;

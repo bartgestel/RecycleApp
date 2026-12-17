@@ -1,5 +1,3 @@
-import { Placeholder } from '@/ui';
+import { OrganizerScreen } from '@/features/organizer/OrganizerScreen';
 
-export default function OrganizerScreen() {
-  return <Placeholder title="Organizer" />;
-}
+export default OrganizerScreen;

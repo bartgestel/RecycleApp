@@ -374,3 +374,6 @@ export const packList: PackItem[] = [
   { id: 'p6', label: 'Sleeping mat', packed: false },
   { id: 'p7', label: 'Water bottle', hint: 'Refill points', packed: false },
 ];
+
+/** Acts the visitor saved to their plan before the demo starts (lineup step). */
+export const defaultSavedActs: string[] = ['paper-tigers', 'velvet-static'];

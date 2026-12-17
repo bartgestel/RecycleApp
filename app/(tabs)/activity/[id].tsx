@@ -1,5 +1,8 @@
-import { Placeholder } from '@/ui';
+import { useLocalSearchParams } from 'expo-router';
 
-export default function ActivityScreen() {
-  return <Placeholder title="Activity" />;
+import { ActivityScreen } from '@/features/lineup';
+
+export default function ActivityRoute() {
+  const { id } = useLocalSearchParams<{ id: string }>();
+  return <ActivityScreen id={id ?? ''} />;
 }

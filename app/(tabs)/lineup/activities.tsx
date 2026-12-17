@@ -1,5 +1,3 @@
-import { Placeholder } from '@/ui';
+import { ActivitiesScreen } from '@/features/lineup';
 
-export default function ActivitiesScreen() {
-  return <Placeholder title="Lineup" />;
-}
+export default ActivitiesScreen;

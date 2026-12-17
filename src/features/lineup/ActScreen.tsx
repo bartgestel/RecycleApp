@@ -9,7 +9,9 @@ import { colors } from '@/theme';
 import {
   AvatarRow,
   Card,
+  EmptyCard,
   Header,
+  LoadingCard,
   Icon,
   Pill,
   ProgressBar,
@@ -18,7 +20,6 @@ import {
   type IconComponent,
 } from '@/ui';
 import { ActionButton } from './ActionButton';
-import { StateNote } from './StateNote';
 import { crowdLabel, friendsGoingLabel, isLive, setProgress, setStatusLabel } from './logic';
 import { useNow } from './useNow';
 import { useSavedAct } from './useSavedActs';
@@ -44,9 +45,11 @@ export function ActScreen({ id }: { id: string }) {
   if (!data) {
     return (
       <Screen header={header}>
-        <StateNote>
-          {act.isPending ? 'Loading' : 'This act is not in the lineup anymore.'}
-        </StateNote>
+        {act.isPending ? (
+          <LoadingCard />
+        ) : (
+          <EmptyCard title="This act is not in the lineup anymore" />
+        )}
       </Screen>
     );
   }

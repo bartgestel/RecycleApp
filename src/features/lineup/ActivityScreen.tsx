@@ -6,9 +6,8 @@ import { useActivity, useBracket } from '@/data/queries';
 import type { Bracket } from '@/domain/types';
 import { useVisitor } from '@/state/visitor';
 import { colors } from '@/theme';
-import { Card, Header, Pill, Screen, Text } from '@/ui';
+import { Card, EmptyCard, ErrorCard, Header, LoadingCard, Pill, Screen, Text } from '@/ui';
 import { ActionButton } from './ActionButton';
-import { StateNote } from './StateNote';
 import { activityStatusBadge, matchesLabel, spotsLeft } from './logic';
 
 const details: Record<string, string> = {
@@ -37,9 +36,11 @@ export function ActivityScreen({ id }: { id: string }) {
   if (!data) {
     return (
       <Screen header={header}>
-        <StateNote>
-          {activity.isPending ? 'Loading' : 'This activity is not planned anymore.'}
-        </StateNote>
+        {activity.isPending ? (
+          <LoadingCard />
+        ) : (
+          <EmptyCard title="This activity is not planned anymore" />
+        )}
       </Screen>
     );
   }
@@ -60,7 +61,9 @@ export function ActivityScreen({ id }: { id: string }) {
       </Card>
 
       {bracket.data ? <BracketCards bracket={bracket.data} /> : null}
-      {bracket.isError ? <StateNote>Bracket not available right now.</StateNote> : null}
+      {bracket.isError ? (
+        <ErrorCard message="Bracket not available right now." onRetry={() => bracket.refetch()} />
+      ) : null}
 
       <ActionButton
         icon={Heart}

@@ -53,7 +53,7 @@ const styles = StyleSheet.create({
   flex: { flex: 1 },
   accent: { borderLeftWidth: 10 },
   content: {
-    minHeight: 84,
+    minHeight: 78,
     paddingVertical: 8,
     paddingRight: 8,
     paddingLeft: 12,

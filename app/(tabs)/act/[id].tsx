@@ -1,5 +1,8 @@
-import { Placeholder } from '@/ui';
+import { useLocalSearchParams } from 'expo-router';
 
-export default function ActScreen() {
-  return <Placeholder title="Act" />;
+import { ActScreen } from '@/features/lineup';
+
+export default function ActRoute() {
+  const { id } = useLocalSearchParams<{ id: string }>();
+  return <ActScreen id={id ?? ''} />;
 }

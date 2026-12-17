@@ -12,7 +12,7 @@ npx expo start         # Expo Go on a phone (NFC is simulated)
 
 Scripts: `npm run typecheck`, `npm run lint`, `npm test`.
 
-Hidden entries: long press the Map title to open staff mode, or go to `/dev` for the dev menu (gallery, staff, organizer, summary).
+Hidden entries: long press the Map title (or open `/dev`) for the dev menu with the component gallery, staff mode, organizer overview and post-event summary. Visitors never see a link to it.
 
 ## Folder structure
 
@@ -49,3 +49,16 @@ src/
 | `EXPO_PUBLIC_REAL_NFC`       | `1` uses `react-native-nfc-manager` (needs a dev build, not Expo Go).                                     |
 
 Weather data by [Open-Meteo](https://open-meteo.com/) (CC BY 4.0).
+
+## Assumptions
+
+Where the designs or prompt were ambiguous, the simplest option was picked:
+
+- The PNGs win over the prompt text: open station pins are pink and meet points are orange flag pins, as drawn. Lineup stage colours follow the PNGs, not `stageColors`.
+- The visitor flow on Station records a trash bag when the bracelet is tapped (the common case). Staff choose the exact item type on Staff scan.
+- Map filter chips switch the list under the map and highlight food or stages on the map. Tapping a pin selects it, tapping it again opens the station.
+- The quest counter is computed from the quest data (2 of 5 done with the sample quests), so it can differ from the static design text.
+- The demo runs at festival Saturday 17:20 (Travel home uses 21:27) so mock data matches the designs. Real dates and clock are opt-in through env vars.
+- Open-Meteo is called live only when the festival is within its 16 day forecast window, otherwise the fixed sample forecast is shown.
+- The "Times from NS and 9292" and Open-Meteo credits are small footnotes on the Travel screens, since the designs leave space but show no exact placement.
+- Staff mode is fixed to the Food court station (`src/features/staff/config.ts`) and starts in a demo state with 14 queued hand-ins and no signal.

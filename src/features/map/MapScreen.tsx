@@ -79,7 +79,7 @@ export function MapScreen() {
       header={
         <Header
           title="Map"
-          onTitleLongPress={() => router.navigate('/staff/scan')}
+          onTitleLongPress={() => router.navigate('/dev')}
           right={<Pill shadow>Day 2</Pill>}
         />
       }

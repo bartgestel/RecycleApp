@@ -1,6 +1,6 @@
 import { ChevronLeft } from 'lucide-react-native';
 import type { ReactNode } from 'react';
-import { StyleSheet, View } from 'react-native';
+import { Pressable, StyleSheet, View } from 'react-native';
 import { router, type Href } from 'expo-router';
 
 import { border, colors, spacing } from '@/theme';
@@ -38,15 +38,23 @@ export function Header({ title, back, right, onTitleLongPress }: Props) {
           <Icon icon={ChevronLeft} size={22} />
         </PressableScale>
       ) : null}
-      <Text
-        variant="h1"
-        size={back ? 28 : 32}
-        accessibilityRole="header"
-        onLongPress={onTitleLongPress}
-        style={styles.title}
-      >
-        {title}
-      </Text>
+      {onTitleLongPress ? (
+        <Pressable
+          onLongPress={onTitleLongPress}
+          delayLongPress={600}
+          accessibilityRole="header"
+          accessibilityHint="Long press for staff and organizer tools"
+          style={styles.title}
+        >
+          <Text variant="h1" size={back ? 28 : 32}>
+            {title}
+          </Text>
+        </Pressable>
+      ) : (
+        <Text variant="h1" size={back ? 28 : 32} accessibilityRole="header" style={styles.title}>
+          {title}
+        </Text>
+      )}
       {right ? <View>{right}</View> : null}
     </View>
   );

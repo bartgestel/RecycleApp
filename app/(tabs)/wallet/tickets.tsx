@@ -1,5 +1,3 @@
-import { Placeholder } from '@/ui';
+import { TicketsScreen } from '@/features/wallet/TicketsScreen';
 
-export default function TicketsScreen() {
-  return <Placeholder title="Wallet" />;
-}
+export default TicketsScreen;

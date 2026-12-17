@@ -1,5 +1,3 @@
-import { Placeholder } from '@/ui';
+import { RewardsScreen } from '@/features/wallet/RewardsScreen';
 
-export default function RewardsScreen() {
-  return <Placeholder title="Wallet" />;
-}
+export default RewardsScreen;

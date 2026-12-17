@@ -1,5 +1,3 @@
-import { Placeholder } from '@/ui';
+import { MuntenScreen } from '@/features/wallet/MuntenScreen';
 
-export default function MuntenScreen() {
-  return <Placeholder title="Wallet" />;
-}
+export default MuntenScreen;

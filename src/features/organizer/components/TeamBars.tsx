@@ -2,8 +2,8 @@ import { StyleSheet, View } from 'react-native';
 
 import { rankTeams, teamProgress } from '@/domain/rules';
 import type { Team } from '@/domain/types';
-import { teams as teamColors } from '@/theme';
 import { Card, ProgressBar, Text } from '@/ui';
+import { teamColor } from '@/features/crew/teamColor';
 
 /** Team progress towards the shared goal, best first. */
 export function TeamBars({ teams }: { teams: Team[] }) {
@@ -23,7 +23,7 @@ export function TeamBars({ teams }: { teams: Team[] }) {
               <ProgressBar
                 value={teamProgress(t)}
                 label={`Team ${t.name}`}
-                fill={teamColors[t.id as keyof typeof teamColors]}
+                fill={teamColor(t.name)}
                 height={12}
                 thin
                 style={styles.bar}

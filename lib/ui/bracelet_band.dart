@@ -1,8 +1,8 @@
 import 'package:flutter/widgets.dart';
 
 import '../theme/tokens.dart';
+import 'glyphs.dart';
 import 'icon.dart';
-import 'icons.dart';
 
 /// Striped festival bracelet with the NFC chip on the right.
 class BraceletBand extends StatelessWidget {
@@ -34,7 +34,7 @@ class BraceletBand extends StatelessWidget {
                   height: 22,
                   alignment: Alignment.center,
                   decoration: const BoxDecoration(color: AppColors.ink, shape: BoxShape.circle),
-                  child: const AppIcon(Ic.nfc, size: 14, color: AppColors.white),
+                  child: const AppIcon(Glyphs.nfc, size: 14, color: AppColors.white),
                 ),
               ),
             ),

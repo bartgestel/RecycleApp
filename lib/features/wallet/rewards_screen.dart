@@ -92,8 +92,8 @@ class _RewardCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final accent = accentColor(view.accent);
     return AppCard(
-      gap: 12,
-      padding: const EdgeInsets.fromLTRB(14, 12, 14, 14),
+      gap: 10,
+      padding: const EdgeInsets.all(12),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
@@ -103,30 +103,27 @@ class _RewardCard extends StatelessWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Txt(view.reward.title, variant: TextVariant.h3, size: 17),
-                    const SizedBox(height: 2),
-                    Txt(view.subtitle, size: 13.5),
+                    Txt(view.reward.title, variant: TextVariant.bodyStrong, size: 16),
+                    Txt(view.subtitle, size: 13, color: AppColors.textMuted),
                   ],
                 ),
               ),
               const SizedBox(width: 8),
               if (view.affordable)
-                SizedBox(
-                  width: 76,
-                  child: AppButton(
-                    label: 'Claim',
-                    height: 40,
-                    fontSize: 15,
-                    enabled: !claiming,
-                    onTap: onClaim,
-                    semanticLabel: 'Claim ${view.reward.title}',
-                  ),
+                AppButton(
+                  label: 'Claim',
+                  height: 40,
+                  fontSize: 14,
+                  expand: false,
+                  enabled: !claiming,
+                  onTap: onClaim,
+                  semanticLabel: 'Claim ${view.reward.title}',
                 )
               else
                 Pill(view.progressLabel, bg: accent, fontSize: 14, semanticLabel: '${view.progressLabel} collected'),
             ],
           ),
-          const SizedBox(height: 10),
+          const SizedBox(height: 8),
           ProgressBar(value: view.progress, label: view.reward.title, fill: accent, height: 14),
         ],
       ),

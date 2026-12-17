@@ -189,7 +189,7 @@ class _BraceletCard extends StatelessWidget {
       padding: const EdgeInsets.fromLTRB(14, 14, 14, 14),
       child: Row(
         children: [
-          const IconBox(Ic.nfc, bg: AppColors.white, size: 56),
+          const IconBox(Glyphs.nfc, bg: AppColors.white, size: 56),
           const SizedBox(width: 12),
           Expanded(
             child: Column(

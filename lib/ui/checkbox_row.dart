@@ -19,7 +19,7 @@ class CheckboxRow extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: const EdgeInsets.only(bottom: 12),
+      padding: const EdgeInsets.only(bottom: 10),
       child: Semantics(
         checked: checked,
         label: hint == null ? label : '$label, $hint',
@@ -28,7 +28,7 @@ class CheckboxRow extends StatelessWidget {
           onTap: onToggle,
           button: false,
           child: InkBox(
-            padding: const EdgeInsets.symmetric(vertical: 8, horizontal: 12),
+            padding: const EdgeInsets.symmetric(vertical: 6, horizontal: 12),
             child: ConstrainedBox(
               constraints: const BoxConstraints(minHeight: 44),
               child: Row(
@@ -45,8 +45,8 @@ class CheckboxRow extends StatelessWidget {
                     child: checked ? const AppIcon(Ic.check, size: 20) : null,
                   ),
                   const SizedBox(width: 12),
-                  Expanded(child: Txt(label, variant: TextVariant.bodyStrong, size: 17)),
-                  if (hint != null) Txt(hint!, variant: TextVariant.small, size: 14),
+                  Expanded(child: Txt(label, variant: TextVariant.bodyStrong, size: 16)),
+                  if (hint != null) Txt(hint!, variant: TextVariant.bodyStrong, size: 13),
                 ],
               ),
             ),

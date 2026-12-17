@@ -7,6 +7,7 @@ export 'button.dart';
 export 'card.dart';
 export 'checkbox_row.dart';
 export 'chip.dart';
+export 'glyphs.dart';
 export 'header.dart';
 export 'heart_toggle.dart';
 export 'icon.dart';

@@ -27,7 +27,8 @@ class FestivalApp extends StatelessWidget {
         final mq = MediaQuery.of(context);
         return MediaQuery(
           data: mq.copyWith(textScaler: mq.textScaler.clamp(maxScaleFactor: 1.3)),
-          child: child!,
+          // Material gives routes outside the tab shells (organizer, dev) the app text style.
+          child: Material(type: MaterialType.transparency, child: child),
         );
       },
     );

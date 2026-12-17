@@ -162,63 +162,88 @@ class LineupRow extends StatelessWidget {
     final time = formatTime(act.start);
     final isActivity = act.kind == ActKind.activity;
     return Padding(
-      padding: const EdgeInsets.only(bottom: 12),
+      padding: const EdgeInsets.only(bottom: 8),
       child: Row(
         children: [
-          SizedBox(width: 58, child: Txt(time, variant: TextVariant.bodyStrong, size: 15)),
+          SizedBox(width: 48, child: Txt(time, variant: TextVariant.bodyStrong, size: 15)),
+          const SizedBox(width: 10),
           Expanded(
-            child: Stack(
-              children: [
-                PressableScale(
-                  onTap: onTap,
-                  semanticLabel: '$time, ${act.name}${isActivity ? ', activity' : ''}, ${act.stage.label}',
-                  child: Container(
-                    constraints: const BoxConstraints(minHeight: 86),
-                    decoration: BoxDecoration(
-                      color: AppColors.white,
-                      borderRadius: BorderRadius.circular(Radii.card),
-                      border: Border(
-                        left: BorderSide(color: stageAccent[act.stage]!, width: 10),
-                        top: Borders.side,
-                        right: Borders.side,
-                        bottom: Borders.side,
-                      ),
-                      boxShadow: const [BoxShadow(color: AppColors.ink, offset: HardShadow.offset)],
-                    ),
-                    padding: const EdgeInsets.fromLTRB(12, 10, 64, 10),
-                    alignment: Alignment.centerLeft,
-                    child: Column(
-                      mainAxisSize: MainAxisSize.min,
-                      crossAxisAlignment: CrossAxisAlignment.start,
+            child: PressableScale(
+              onTap: onTap,
+              semanticLabel: '$time, ${act.name}${isActivity ? ', activity' : ''}, ${act.stage.label}',
+              child: CustomPaint(
+                painter: _AccentCardPainter(stageAccent[act.stage]!),
+                child: ConstrainedBox(
+                  constraints: const BoxConstraints(minHeight: 74),
+                  child: Padding(
+                    padding: const EdgeInsets.fromLTRB(22, 8, 11, 8),
+                    child: Row(
                       children: [
-                        Wrap(
-                          spacing: 8,
-                          runSpacing: 4,
-                          crossAxisAlignment: WrapCrossAlignment.center,
-                          children: [
-                            Txt(act.name, variant: TextVariant.h3, size: 17),
-                            if (isActivity) const Pill('Activity', fontSize: 12),
-                          ],
+                        Expanded(
+                          child: Column(
+                            mainAxisSize: MainAxisSize.min,
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Wrap(
+                                spacing: 6,
+                                runSpacing: 4,
+                                crossAxisAlignment: WrapCrossAlignment.center,
+                                children: [
+                                  Txt(act.name, variant: TextVariant.bodyStrong, size: 17),
+                                  if (isActivity) const Pill('Activity', fontSize: 12),
+                                ],
+                              ),
+                              Txt(act.stage.label, size: 13, color: AppColors.textMuted),
+                            ],
+                          ),
                         ),
-                        const SizedBox(height: 2),
-                        Txt(act.stage.label, size: 14, muted: true),
+                        const SizedBox(width: 8),
+                        SaveActHeart(act: act),
                       ],
                     ),
                   ),
                 ),
-                Positioned(
-                  right: 12,
-                  top: 0,
-                  bottom: 0,
-                  child: Center(child: SaveActHeart(act: act)),
-                ),
-              ],
+              ),
             ),
           ),
         ],
       ),
     );
   }
+}
+
+/// Card with a hard shadow and a thick stage colored left edge, like CSS border-left on a
+/// rounded box. Flutter borders with different sides cannot be rounded, so it is painted.
+class _AccentCardPainter extends CustomPainter {
+  const _AccentCardPainter(this.accent);
+
+  final Color accent;
+  static const _accentWidth = 10.0;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final rect = Offset.zero & size;
+    final rr = RRect.fromRectAndRadius(rect, const Radius.circular(Radii.card));
+    canvas.drawRRect(rr.shift(HardShadow.offset), Paint()..color = AppColors.ink);
+    canvas.save();
+    canvas.clipRRect(rr);
+    canvas.drawRect(rect, Paint()..color = accent);
+    canvas.drawRect(Rect.fromLTRB(_accentWidth, 0, size.width, size.height), Paint()..color = AppColors.white);
+    canvas.restore();
+    canvas.save();
+    canvas.clipRect(Rect.fromLTRB(_accentWidth, -2, size.width + 2, size.height + 2));
+    canvas.drawRRect(
+      rr.deflate(Borders.width / 2),
+      Paint()
+        ..color = Borders.color
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = Borders.width,
+    );
+    canvas.restore();
+  }
+
+  @override
+  bool shouldRepaint(_AccentCardPainter old) => old.accent != accent;
 }
 
 /// 52px action button in any accent color that hugs its label, used for plan, remind and map.

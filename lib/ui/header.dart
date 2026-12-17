@@ -18,7 +18,11 @@ class Header extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final titleWidget = Semantics(header: true, child: Txt(title, variant: TextVariant.h1));
+    // Detail screens with a back button use a 28px title, top level screens 32px.
+    final titleWidget = Semantics(
+      header: true,
+      child: Txt(title, variant: TextVariant.h1, size: onBack == null ? null : 28),
+    );
     return Padding(
       padding: EdgeInsets.fromLTRB(Spacing.screenX, onBack == null ? Spacing.headerTop : 20, Spacing.screenX, 12),
       child: Row(

@@ -89,19 +89,18 @@ class TransactionRow extends StatelessWidget {
       label: '${t.title}, $subtitle, $amount $unit',
       excludeSemantics: true,
       child: AppCard(
-        gap: 12,
-        padding: const EdgeInsets.fromLTRB(12, 11, 12, 11),
+        gap: 10,
+        padding: const EdgeInsets.fromLTRB(12, 10, 12, 10),
         child: Row(
           children: [
-            IconBox(icon, bg: bg, radius: 12),
+            IconBox(icon, bg: bg, radius: 14),
             const SizedBox(width: 12),
             Expanded(
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Txt(t.title, variant: TextVariant.h3, size: 17),
-                  const SizedBox(height: 2),
-                  Txt(subtitle, size: 13.5),
+                  Txt(t.title, variant: TextVariant.bodyStrong, size: 16),
+                  Txt(subtitle, size: 13, color: AppColors.textMuted),
                 ],
               ),
             ),

@@ -1,6 +1,11 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Bracelet taps. NFC is optional so the app still installs on phones without it. -->
+    <uses-permission android:name="android.permission.NFC" />
+    <uses-feature android:name="android.hardware.nfc" android:required="false" />
+    <!-- Open-Meteo weather and the festival backend. -->
+    <uses-permission android:name="android.permission.INTERNET" />
     <application
-        android:label="festival_recycle"
+        android:label="Festival Recycle"
         android:name="${applicationName}"
         android:icon="@mipmap/ic_launcher">
         <activity

@@ -150,7 +150,7 @@ class _StationScreenState extends ConsumerState<StationScreen> {
           AppButton(
             label: _reading ? 'Hold your bracelet near the phone' : 'I am here, tap bracelet',
             variant: ButtonVariant.accent,
-            icon: Ic.nfc,
+            icon: Glyphs.nfc,
             enabled: !_reading && s.open,
             onTap: _tap,
           ),

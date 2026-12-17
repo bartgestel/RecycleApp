@@ -82,7 +82,7 @@ class _MuntenScreenState extends ConsumerState<MuntenScreen> {
                   Expanded(
                     child: AppButton(
                       label: 'Show bracelet',
-                      icon: Ic.nfc,
+                      icon: Glyphs.nfc,
                       variant: ButtonVariant.secondary,
                       height: 48,
                       onTap: () => _showBracelet(me?.braceletId ?? ''),

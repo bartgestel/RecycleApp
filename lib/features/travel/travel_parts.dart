@@ -137,18 +137,19 @@ class TripCard extends StatelessWidget {
     final subtitle = tripSubtitle(trip);
     return AppCard(
       semanticLabel: '$title, $subtitle${trip.fastest ? ', fastest' : ''}',
-      padding: const EdgeInsets.fromLTRB(14, 14, 14, 14),
+      gap: 10,
+      padding: const EdgeInsets.fromLTRB(14, 12, 14, 12),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Row(
             children: [
-              Expanded(child: Txt(title, variant: TextVariant.h2, size: 21)),
+              Expanded(child: Txt(title, variant: TextVariant.h2, size: 20)),
               if (trip.fastest) const Pill('Fastest', bg: AppColors.yellow, fontSize: 14),
             ],
           ),
-          const SizedBox(height: 8),
-          Txt(subtitle, size: 15),
+          const SizedBox(height: 4),
+          Txt(subtitle, size: 14),
         ],
       ),
     );
@@ -170,12 +171,12 @@ class DepartureRow extends StatelessWidget {
       label: '${departure.title}, $subtitle, ${status.late ? '${status.label} late' : status.label}',
       excludeSemantics: true,
       child: AppCard(
-        gap: 12,
+        gap: 10,
         padding: const EdgeInsets.fromLTRB(12, 12, 12, 12),
         child: Row(
           children: [
             IconBox(
-              train ? Ic.trainFront : Ic.busFront,
+              train ? Glyphs.train : Glyphs.bus,
               bg: train ? AppColors.yellow : AppColors.mint,
               size: 48,
               iconSize: 24,
@@ -185,9 +186,8 @@ class DepartureRow extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Txt(departure.title, variant: TextVariant.h3, size: 17),
-                  const SizedBox(height: 2),
-                  Txt(subtitle, size: 14),
+                  Txt(departure.title, variant: TextVariant.bodyStrong, size: 16),
+                  Txt(subtitle, size: 13, color: AppColors.textMuted),
                 ],
               ),
             ),

@@ -49,7 +49,12 @@ class _OrganizerScreenState extends ConsumerState<OrganizerScreen> {
     final progress = o == null ? 0.0 : festivalProgress(o);
     String count(ItemType t) => o == null ? '...' : formatCount(o.totals[t] ?? 0);
     return AppScreen(
-      header: Header(title: 'Overview', onBack: () => context.go('/dev'), right: const Pill('Organizer', fontSize: 14)),
+      // No back button, as in the design. A long press on the title opens the dev menu.
+      header: Header(
+        title: 'Overview',
+        onTitleLongPress: () => context.go('/dev'),
+        right: const Pill('Organizer', fontSize: 14),
+      ),
       children: [
         if (overview.hasError) const ErrorCard(message: 'Could not load the overview. Try again later.'),
         AppCard(

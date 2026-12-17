@@ -1,4 +1,5 @@
 import '../ui/bottom_bar.dart';
+import '../ui/glyphs.dart';
 import '../ui/icons.dart';
 
 enum AppTab { map, crew, wallet, travel, lineup }
@@ -9,11 +10,11 @@ const appTabItems = [
   BarItem(AppTab.map, 'Map', Ic.map),
   BarItem(AppTab.crew, 'Crew', Ic.users),
   BarItem(AppTab.wallet, 'Wallet', Ic.wallet),
-  BarItem(AppTab.travel, 'Travel', Ic.trainFront),
+  BarItem(AppTab.travel, 'Travel', Glyphs.train),
   BarItem(AppTab.lineup, 'Lineup', Ic.music),
 ];
 
-const staffTabItems = [BarItem(StaffTab.scan, 'Scan', Ic.nfc), BarItem(StaffTab.station, 'Station', Ic.trash2)];
+const staffTabItems = [BarItem(StaffTab.scan, 'Scan', Glyphs.nfc), BarItem(StaffTab.station, 'Station', Ic.trash2)];
 
 const tabRoot = {
   AppTab.map: '/map',

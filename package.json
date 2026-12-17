@@ -8,6 +8,7 @@
     "@react-native-community/netinfo": "12.0.1",
     "@tanstack/react-query": "^5.108.7",
     "expo": "~58.1.4",
+    "expo-asset": "~58.0.21",
     "expo-constants": "~58.0.16",
     "expo-crypto": "~58.0.9",
     "expo-font": "~58.0.12",
@@ -54,10 +55,14 @@
   "jest": {
     "preset": "jest-expo",
     "moduleNameMapper": {
-      "^@/(.*)$": "<rootDir>/src/$1"
+      "^@/(.*)$": "<rootDir>/src/$1",
+      "^lucide-react-native$": "<rootDir>/node_modules/lucide-react-native/dist/cjs/lucide-react-native.js"
     },
     "transformIgnorePatterns": [
       "node_modules/(?!((jest-)?react-native|@react-native(-community)?)|expo(nent)?|@expo(nent)?/.*|@expo-google-fonts/.*|react-navigation|@react-navigation/.*|lucide-react-native|react-native-svg|zustand)"
+    ],
+    "setupFiles": [
+      "<rootDir>/jest.setup.ts"
     ]
   }
 }

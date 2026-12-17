@@ -34,8 +34,9 @@ describe('journeys to the festival', () => {
   it('formats trips like the design', () => {
     expect(tripTitle(trips[0])).toBe('11:12 to 11:58');
     expect(tripSubtitle(trips[0])).toBe('46 min · NS Sprinter + shuttle, 1 change');
-    expect(tripSubtitle({ ...trips[1], changes: 0 })).toBe('53 min · NS Intercity + bus 401');
-    expect(tripSubtitle({ ...trips[1], changes: 2 })).toContain('2 changes');
+    expect(tripSubtitle(trips[1])).toBe('53 min · NS Intercity + bus 401');
+    expect(tripSubtitle({ ...trips[0], changes: 2 })).toContain('2 changes');
+    expect(tripSubtitle({ ...trips[0], changes: 0 })).toBe('46 min · NS Sprinter + shuttle');
   });
 
   it('shows the weather at the rounded arrival hour', () => {

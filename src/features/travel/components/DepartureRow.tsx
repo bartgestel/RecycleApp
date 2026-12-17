@@ -1,4 +1,5 @@
 import { BusFront, TrainFront } from 'lucide-react-native';
+import { View } from 'react-native';
 
 import type { Departure } from '@/domain/types';
 import { colors } from '@/theme';
@@ -23,7 +24,11 @@ export function DepartureRow({ departure }: { departure: Departure }) {
           iconSize={24}
         />
       }
-      right={<Pill bg={status.late ? colors.pink : colors.mint}>{status.label}</Pill>}
+      right={
+        <View style={{ alignSelf: 'center' }}>
+          <Pill bg={status.late ? colors.pink : colors.mint}>{status.label}</Pill>
+        </View>
+      }
     />
   );
 }

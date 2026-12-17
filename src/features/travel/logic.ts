@@ -87,10 +87,15 @@ export function tripTitle(trip: Trip): string {
   return `${formatTime(trip.depart)} to ${formatTime(trip.arrive)}`;
 }
 
-/** "46 min · NS Sprinter + shuttle, 1 change" */
+/**
+ * "46 min · NS Sprinter + shuttle, 1 change". As in the design, the change count is only added to
+ * NS journeys: 9292 already describes every leg in its legs text.
+ */
 export function tripSubtitle(trip: Trip): string {
   const changes =
-    trip.changes === 0 ? '' : `, ${trip.changes} ${trip.changes === 1 ? 'change' : 'changes'}`;
+    trip.changes === 0 || trip.source !== 'ns'
+      ? ''
+      : `, ${trip.changes} ${trip.changes === 1 ? 'change' : 'changes'}`;
   return `${trip.durationMin} min · ${trip.legs}${changes}`;
 }
 

@@ -94,7 +94,9 @@ export function StationScreen() {
                 <Text variant="bodyStrong" size={15} style={{ flex: 1 }}>
                   {itemLabels[item].long}
                 </Text>
-                <Pill bg={colors.yellow}>{rewardLabel(rewardFor(item))}</Pill>
+                <View>
+                  <Pill bg={colors.yellow}>{rewardLabel(rewardFor(item))}</Pill>
+                </View>
               </View>
             ))}
           </Card>

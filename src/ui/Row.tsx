@@ -52,7 +52,7 @@ export function Row({
           </Text>
         ) : null}
       </View>
-      {right}
+      {right ? <View>{right}</View> : null}
     </Card>
   );
 }

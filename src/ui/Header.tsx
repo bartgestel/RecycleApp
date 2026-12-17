@@ -47,7 +47,7 @@ export function Header({ title, back, right, onTitleLongPress }: Props) {
       >
         {title}
       </Text>
-      {right}
+      {right ? <View>{right}</View> : null}
     </View>
   );
 }

@@ -1,5 +1,3 @@
-import { Placeholder } from '@/ui';
+import { SummaryScreen } from '@/features/wallet/SummaryScreen';
 
-export default function SummaryScreen() {
-  return <Placeholder title="Thanks" />;
-}
+export default SummaryScreen;

@@ -1,5 +1,3 @@
-import { Placeholder } from '@/ui';
+import { HandInScreen } from '@/features/station/HandInScreen';
 
-export default function HandInScreen() {
-  return <Placeholder title="Handed in" />;
-}
+export default HandInScreen;

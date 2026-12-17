@@ -1,7 +1,7 @@
 import { Text as RNText, type TextProps, type TextStyle } from 'react-native';
 
 import { colors, typography } from '@/theme';
-import { fontFamily, type FontWeight } from '@/theme/fonts';
+import { fontFamily, type FontWeight } from '@/theme/fontFamily';
 
 export type TextVariant =
   'h1' | 'hero' | 'stat' | 'h2' | 'h3' | 'bodyStrong' | 'body' | 'small' | 'tiny';

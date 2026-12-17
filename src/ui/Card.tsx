@@ -45,7 +45,12 @@ export function Card({
       <View
         style={[
           styles.content,
-          { backgroundColor: bg, borderRadius: rounded, padding },
+          {
+            backgroundColor: bg,
+            borderRadius: rounded,
+            paddingVertical: padding,
+            paddingHorizontal: padding,
+          },
           contentStyle,
         ]}
       >

@@ -29,7 +29,7 @@ const stationMeta: Record<string, Omit<Station, 'id' | 'name' | 'x' | 'y' | 'ope
   s2: { shortName: 'Food court', closesAt: '23:00', queueMinutes: 2, walkMinutes: 2 },
   s3: { shortName: 'Camping East', closesAt: '23:00', queueMinutes: 6, walkMinutes: 7 },
   s4: { shortName: 'Stage South', closesAt: '17:00', queueMinutes: 0, walkMinutes: 6 },
-  s5: { shortName: 'Camping West', closesAt: '01:00', queueMinutes: 3, walkMinutes: 4 },
+  s5: { shortName: 'Camping West', closesAt: '01:00', queueMinutes: 3, walkMinutes: 8 },
 };
 
 export const stations: Station[] = festivalMap.stations.map((s) => ({

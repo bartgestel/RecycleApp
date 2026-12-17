@@ -12,6 +12,8 @@ type Props = {
   icon?: IconComponent;
   /** Small 3px hard shadow, used for the "Day 2" header pill. */
   shadow?: boolean;
+  /** 36px tall with 15px text, used for reward pills on the hand-in screen. */
+  large?: boolean;
   accessibilityLabel?: string;
 };
 
@@ -21,14 +23,15 @@ export function Pill({
   color,
   icon,
   shadow,
+  large,
   accessibilityLabel,
 }: Props) {
   return (
     <View accessibilityLabel={accessibilityLabel} style={styles.wrap}>
       {shadow ? <View pointerEvents="none" style={styles.shadow} /> : null}
-      <View style={[styles.pill, { backgroundColor: bg }]}>
+      <View style={[styles.pill, large && styles.large, { backgroundColor: bg }]}>
         {icon ? <Icon icon={icon} size={14} color={color} /> : null}
-        <Text variant="small" color={color} numberOfLines={1}>
+        <Text variant="small" size={large ? 15 : undefined} color={color} numberOfLines={1}>
           {children}
         </Text>
       </View>
@@ -57,4 +60,5 @@ const styles = StyleSheet.create({
     paddingVertical: 3,
     paddingHorizontal: 10,
   },
+  large: { minHeight: 36 },
 });

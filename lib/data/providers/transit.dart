@@ -72,7 +72,8 @@ class BackendTransit implements TransitProvider {
       parseTrips(await _get(Uri.parse('$apiUrl/transit/trips').replace(queryParameters: {'from': from})));
 
   @override
-  Future<List<Departure>> departuresHome() async => parseDepartures(await _get(Uri.parse('$apiUrl/transit/departures')));
+  Future<List<Departure>> departuresHome() async =>
+      parseDepartures(await _get(Uri.parse('$apiUrl/transit/departures')));
 }
 
 class MockTransit implements TransitProvider {

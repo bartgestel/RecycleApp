@@ -8,11 +8,11 @@ import 'format.dart';
 import 'wallet_parts.dart';
 
 Color accentColor(RewardAccent a) => switch (a) {
-      RewardAccent.mint => AppColors.mint,
-      RewardAccent.yellow => AppColors.yellow,
-      RewardAccent.pink => AppColors.pink,
-      RewardAccent.orange => AppColors.orange,
-    };
+  RewardAccent.mint => AppColors.mint,
+  RewardAccent.yellow => AppColors.yellow,
+  RewardAccent.pink => AppColors.pink,
+  RewardAccent.orange => AppColors.orange,
+};
 
 class RewardsScreen extends ConsumerStatefulWidget {
   const RewardsScreen({super.key});
@@ -72,8 +72,10 @@ class _RewardsScreenState extends ConsumerState<RewardsScreen> {
               ..invalidate(walletProvider)
               ..invalidate(rewardsProvider),
           ),
-        if (views.isEmpty && (walletAsync.isLoading || rewardsAsync.isLoading)) const LoadingCard(label: 'Loading rewards'),
-        for (final v in views) _RewardCard(view: v, claiming: _claiming, onClaim: () => _claim(v.reward.id, v.reward.title)),
+        if (views.isEmpty && (walletAsync.isLoading || rewardsAsync.isLoading))
+          const LoadingCard(label: 'Loading rewards'),
+        for (final v in views)
+          _RewardCard(view: v, claiming: _claiming, onClaim: () => _claim(v.reward.id, v.reward.title)),
       ],
     );
   }

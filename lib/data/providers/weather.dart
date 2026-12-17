@@ -9,14 +9,16 @@ import '../json.dart';
 import '../mock/seed.dart' as seed;
 
 /// Builds the Open-Meteo daily forecast URL for the festival days.
-Uri openMeteoUri(List<String> dates) => Uri.parse(AppConfig.openMeteoUrl).replace(queryParameters: {
-      'latitude': '${AppConfig.latitude}',
-      'longitude': '${AppConfig.longitude}',
-      'daily': 'weather_code,temperature_2m_max,precipitation_probability_max',
-      'timezone': AppConfig.timezone,
-      'start_date': dates.first,
-      'end_date': dates.last,
-    });
+Uri openMeteoUri(List<String> dates) => Uri.parse(AppConfig.openMeteoUrl).replace(
+  queryParameters: {
+    'latitude': '${AppConfig.latitude}',
+    'longitude': '${AppConfig.longitude}',
+    'daily': 'weather_code,temperature_2m_max,precipitation_probability_max',
+    'timezone': AppConfig.timezone,
+    'start_date': dates.first,
+    'end_date': dates.last,
+  },
+);
 
 /// Parses and validates an Open-Meteo daily response.
 List<WeatherDay> parseOpenMeteo(Object? body) {
@@ -50,8 +52,8 @@ bool withinForecastHorizon(List<String> dates, DateTime today) {
 /// the festival is outside the 16 day forecast window.
 class OpenMeteoWeather implements WeatherProvider {
   OpenMeteoWeather({http.Client? client, DateTime Function()? today})
-      : _client = client ?? http.Client(),
-        _today = today ?? (() => DateTime.now().toUtc());
+    : _client = client ?? http.Client(),
+      _today = today ?? (() => DateTime.now().toUtc());
 
   final http.Client _client;
   final DateTime Function() _today;

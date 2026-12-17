@@ -9,18 +9,24 @@ import 'repos.dart';
 
 final meProvider = FutureProvider<Visitor>((ref) => ref.watch(festivalRepoProvider).me());
 final stationsProvider = FutureProvider<List<Station>>((ref) => ref.watch(festivalRepoProvider).stations());
-final stationProvider = FutureProvider.family<Station?, String>((ref, id) => ref.watch(festivalRepoProvider).station(id));
+final stationProvider = FutureProvider.family<Station?, String>(
+  (ref, id) => ref.watch(festivalRepoProvider).station(id),
+);
 final meetPointsProvider = FutureProvider<List<MeetPoint>>((ref) => ref.watch(festivalRepoProvider).meetPoints());
 final actsProvider = FutureProvider<List<Act>>((ref) => ref.watch(festivalRepoProvider).acts());
 final actProvider = FutureProvider.family<Act?, String>((ref, id) => ref.watch(festivalRepoProvider).act(id));
 final activitiesProvider = FutureProvider<List<Activity>>((ref) => ref.watch(festivalRepoProvider).activities());
-final activityProvider = FutureProvider.family<Activity?, String>((ref, id) => ref.watch(festivalRepoProvider).activity(id));
+final activityProvider = FutureProvider.family<Activity?, String>(
+  (ref, id) => ref.watch(festivalRepoProvider).activity(id),
+);
 final teamsProvider = FutureProvider<List<Team>>((ref) => ref.watch(festivalRepoProvider).teams());
 final friendsProvider = FutureProvider<List<Friend>>((ref) => ref.watch(festivalRepoProvider).friends());
 final questsProvider = FutureProvider<List<Quest>>((ref) => ref.watch(festivalRepoProvider).quests());
 final rewardsProvider = FutureProvider<List<Reward>>((ref) => ref.watch(festivalRepoProvider).rewards());
 final packListProvider = FutureProvider<List<PackItem>>((ref) => ref.watch(festivalRepoProvider).packList());
-final bracketProvider = FutureProvider.family<Bracket?, String>((ref, id) => ref.watch(tournamentProviderProvider).bracket(id));
+final bracketProvider = FutureProvider.family<Bracket?, String>(
+  (ref, id) => ref.watch(tournamentProviderProvider).bracket(id),
+);
 
 final walletProvider = FutureProvider<WalletState>((ref) async {
   final me = await ref.watch(meProvider.future);
@@ -51,4 +57,6 @@ final tripsProvider = FutureProvider.family<List<Trip>, String>(
 );
 
 /// Departures refresh every 30 seconds while the Travel home screen is open (see that screen).
-final departuresProvider = FutureProvider<List<Departure>>((ref) => ref.watch(transitProviderProvider).departuresHome());
+final departuresProvider = FutureProvider<List<Departure>>(
+  (ref) => ref.watch(transitProviderProvider).departuresHome(),
+);

@@ -28,6 +28,4 @@ final transitProviderProvider = Provider<TransitProvider>(
   (ref) => AppConfig.apiUrl.isEmpty ? MockTransit() : BackendTransit(AppConfig.apiUrl),
 );
 
-final nfcReaderProvider = Provider<NfcReader>(
-  (ref) => AppConfig.realNfc ? NativeNfcReader() : MockNfcReader(),
-);
+final nfcReaderProvider = Provider<NfcReader>((ref) => AppConfig.realNfc ? NativeNfcReader() : MockNfcReader());

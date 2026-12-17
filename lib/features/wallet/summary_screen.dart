@@ -27,51 +27,57 @@ class SummaryScreen extends ConsumerWidget {
   }
 
   List<Widget> _body(FestivalSummary d) => [
-        _DrawCard(summary: d),
-        Padding(
-          padding: const EdgeInsets.only(bottom: 12),
-          child: Row(
-            children: [
-              Expanded(child: StatTile(value: '${d.handIns}', label: 'Hand-ins', bg: AppColors.mint)),
-              const SizedBox(width: 10),
-              Expanded(child: StatTile(value: '${d.tickets}', label: 'Tickets', bg: AppColors.pink)),
-              const SizedBox(width: 10),
-              Expanded(child: StatTile(value: '${d.munten}', label: 'Munten', bg: AppColors.orange)),
-            ],
+    _DrawCard(summary: d),
+    Padding(
+      padding: const EdgeInsets.only(bottom: 12),
+      child: Row(
+        children: [
+          Expanded(
+            child: StatTile(value: '${d.handIns}', label: 'Hand-ins', bg: AppColors.mint),
           ),
-        ),
-        AppCard(
-          semanticLabel: 'Team ${d.teamName.label} finished ${ordinal(d.teamRank)}, ${d.teamBags} of ${d.teamGoal} bags',
-          child: Row(
-            children: [
-              const IconBox(Ic.trophy, bg: AppColors.yellow, size: 48),
-              const SizedBox(width: 12),
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Txt('Team ${d.teamName.label} finished ${ordinal(d.teamRank)}', variant: TextVariant.h3, size: 17),
-                    Txt('${d.teamBags} of ${d.teamGoal} bags', size: 13.5),
-                  ],
-                ),
-              ),
-            ],
+          const SizedBox(width: 10),
+          Expanded(
+            child: StatTile(value: '${d.tickets}', label: 'Tickets', bg: AppColors.pink),
           ),
-        ),
-        AppCard(
-          padding: const EdgeInsets.fromLTRB(14, 14, 14, 14),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              Txt('Together we sorted ${formatCount(d.festivalBags)} bags', variant: TextVariant.h3, size: 17),
-              const SizedBox(height: 10),
-              ProgressBar(value: d.festivalBags / d.festivalGoal, label: 'Festival goal', fill: AppColors.mint, height: 16),
-              const SizedBox(height: 10),
-              Txt('${percent(d.festivalBags, d.festivalGoal)}% of the festival goal', size: 13.5),
-            ],
+          const SizedBox(width: 10),
+          Expanded(
+            child: StatTile(value: '${d.munten}', label: 'Munten', bg: AppColors.orange),
           ),
-        ),
-      ];
+        ],
+      ),
+    ),
+    AppCard(
+      semanticLabel: 'Team ${d.teamName.label} finished ${ordinal(d.teamRank)}, ${d.teamBags} of ${d.teamGoal} bags',
+      child: Row(
+        children: [
+          const IconBox(Ic.trophy, bg: AppColors.yellow, size: 48),
+          const SizedBox(width: 12),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Txt('Team ${d.teamName.label} finished ${ordinal(d.teamRank)}', variant: TextVariant.h3, size: 17),
+                Txt('${d.teamBags} of ${d.teamGoal} bags', size: 13.5),
+              ],
+            ),
+          ),
+        ],
+      ),
+    ),
+    AppCard(
+      padding: const EdgeInsets.fromLTRB(14, 14, 14, 14),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Txt('Together we sorted ${formatCount(d.festivalBags)} bags', variant: TextVariant.h3, size: 17),
+          const SizedBox(height: 10),
+          ProgressBar(value: d.festivalBags / d.festivalGoal, label: 'Festival goal', fill: AppColors.mint, height: 16),
+          const SizedBox(height: 10),
+          Txt('${percent(d.festivalBags, d.festivalGoal)}% of the festival goal', size: 13.5),
+        ],
+      ),
+    ),
+  ];
 }
 
 class _DrawCard extends StatefulWidget {
@@ -103,7 +109,12 @@ class _DrawCardState extends State<_DrawCard> {
             child: Txt(won ? 'You won ${s.drawRewardTitle}' : 'No prize this time', variant: TextVariant.h2, size: 25),
           ),
           const SizedBox(height: 8),
-          Txt(won ? 'Your code is ready for the next ticket sale.' : 'Every bag you handed in still counted for your team.', size: 14),
+          Txt(
+            won
+                ? 'Your code is ready for the next ticket sale.'
+                : 'Every bag you handed in still counted for your team.',
+            size: 14,
+          ),
           if (won) ...[
             const SizedBox(height: 10),
             if (_showCode)

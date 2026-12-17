@@ -75,7 +75,9 @@ class _MuntenScreenState extends ConsumerState<MuntenScreen> {
               const SizedBox(height: 12),
               Row(
                 children: [
-                  Expanded(child: AppButton(label: 'Top up', height: 48, onTap: () => setState(() => _topUpHint = true))),
+                  Expanded(
+                    child: AppButton(label: 'Top up', height: 48, onTap: () => setState(() => _topUpHint = true)),
+                  ),
                   const SizedBox(width: 10),
                   Expanded(
                     child: AppButton(

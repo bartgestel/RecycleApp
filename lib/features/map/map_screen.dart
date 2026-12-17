@@ -46,21 +46,20 @@ class _MapScreenState extends ConsumerState<MapScreen> {
     final nearest = all.where((s) => s.open).toList()..sort((a, b) => a.walkMinutes.compareTo(b.walkMinutes));
 
     final q = _query.trim().toLowerCase();
-    final matchedStations = q.isEmpty ? nearest.take(2).toList() : all.where((s) => s.name.toLowerCase().contains(q)).toList();
+    final matchedStations = q.isEmpty
+        ? nearest.take(2).toList()
+        : all.where((s) => s.name.toLowerCase().contains(q)).toList();
     final meetPoints = crew?.meetPoints ?? const <MeetPoint>[];
     final matchedMeet = q.isEmpty ? meetPoints : meetPoints.where((m) => m.name.toLowerCase().contains(q)).toList();
     final friendsAt = crew?.friendsAt ?? const <FriendAt>[];
-    final matchedFriends =
-        q.isEmpty ? friendsAt.take(1).toList() : friendsAt.where((f) => f.friend.name.toLowerCase().contains(q)).toList();
+    final matchedFriends = q.isEmpty
+        ? friendsAt.take(1).toList()
+        : friendsAt.where((f) => f.friend.name.toLowerCase().contains(q)).toList();
     final showStations = q.isNotEmpty || _filter != MapFilter.meet;
     final showMeet = q.isNotEmpty || _filter == MapFilter.meet;
 
     return AppScreen(
-      header: Header(
-        title: 'Map',
-        onTitleLongPress: () => context.go('/dev'),
-        right: const DayPill(),
-      ),
+      header: Header(title: 'Map', onTitleLongPress: () => context.go('/dev'), right: const DayPill()),
       children: [
         Padding(
           padding: const EdgeInsets.only(bottom: 12),
@@ -87,7 +86,13 @@ class _MapScreenState extends ConsumerState<MapScreen> {
           ],
           meetPoints: [
             for (final m in meetPoints)
-              MapMeetPoint(id: m.id, name: m.name, x: m.x, y: m.y, friends: [for (final f in crew!.at(m.id)) person(f.friend)]),
+              MapMeetPoint(
+                id: m.id,
+                name: m.name,
+                x: m.x,
+                y: m.y,
+                friends: [for (final f in crew!.at(m.id)) person(f.friend)],
+              ),
           ],
           selectedId: _selectedId,
           routeToId: routeTo,
@@ -150,4 +155,3 @@ class _MapScreenState extends ConsumerState<MapScreen> {
     );
   }
 }
-

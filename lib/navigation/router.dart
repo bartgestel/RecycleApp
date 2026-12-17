@@ -33,45 +33,45 @@ GoRoute _route(String path, Widget Function(GoRouterState s) build) =>
     GoRoute(path: path, pageBuilder: (context, state) => _page(state, build(state)));
 
 GoRouter createRouter({String initialLocation = '/map'}) => GoRouter(
-      initialLocation: initialLocation,
+  initialLocation: initialLocation,
+  routes: [
+    GoRoute(path: '/', redirect: (_, _) => '/map'),
+    GoRoute(path: '/wallet', redirect: (_, _) => '/wallet/tickets'),
+    ShellRoute(
+      builder: (context, state, child) => _TabShell(location: state.uri.path, child: child),
       routes: [
-        GoRoute(path: '/', redirect: (_, _) => '/map'),
-        GoRoute(path: '/wallet', redirect: (_, _) => '/wallet/tickets'),
-        ShellRoute(
-          builder: (context, state, child) => _TabShell(location: state.uri.path, child: child),
-          routes: [
-            _route('/map', (_) => const MapScreen()),
-            _route('/station/:id', (s) => StationScreen(stationId: s.pathParameters['id']!)),
-            _route('/check-in', (_) => const CheckInScreen()),
-            _route('/hand-in', (_) => const HandInScreen()),
-            _route('/crew', (_) => const CrewScreen()),
-            _route('/quests', (_) => const QuestsScreen()),
-            _route('/wallet/munten', (_) => const MuntenScreen()),
-            _route('/wallet/tickets', (_) => const TicketsScreen()),
-            _route('/wallet/rewards', (_) => const RewardsScreen()),
-            _route('/summary', (_) => const SummaryScreen()),
-            _route('/travel', (_) => const TravelToScreen()),
-            _route('/travel/home', (_) => const TravelHomeScreen()),
-            _route('/packing', (_) => const PackingScreen()),
-            _route('/lineup', (_) => const LineupScreen()),
-            _route('/lineup/activities', (_) => const ActivitiesScreen()),
-            _route('/act/:id', (s) => ActScreen(actId: s.pathParameters['id']!)),
-            _route('/activity/:id', (s) => ActivityScreen(activityId: s.pathParameters['id']!)),
-          ],
-        ),
-        ShellRoute(
-          builder: (context, state, child) => _StaffShell(location: state.uri.path, child: child),
-          routes: [
-            _route('/staff/scan', (_) => const StaffScanScreen()),
-            _route('/staff/station', (_) => const StaffStationScreen()),
-          ],
-        ),
-        GoRoute(path: '/staff', redirect: (_, _) => '/staff/scan'),
-        _route('/organizer', (_) => const OrganizerScreen()),
-        _route('/dev', (_) => const DevMenuScreen()),
-        _route('/dev/gallery', (_) => const GalleryScreen()),
+        _route('/map', (_) => const MapScreen()),
+        _route('/station/:id', (s) => StationScreen(stationId: s.pathParameters['id']!)),
+        _route('/check-in', (_) => const CheckInScreen()),
+        _route('/hand-in', (_) => const HandInScreen()),
+        _route('/crew', (_) => const CrewScreen()),
+        _route('/quests', (_) => const QuestsScreen()),
+        _route('/wallet/munten', (_) => const MuntenScreen()),
+        _route('/wallet/tickets', (_) => const TicketsScreen()),
+        _route('/wallet/rewards', (_) => const RewardsScreen()),
+        _route('/summary', (_) => const SummaryScreen()),
+        _route('/travel', (_) => const TravelToScreen()),
+        _route('/travel/home', (_) => const TravelHomeScreen()),
+        _route('/packing', (_) => const PackingScreen()),
+        _route('/lineup', (_) => const LineupScreen()),
+        _route('/lineup/activities', (_) => const ActivitiesScreen()),
+        _route('/act/:id', (s) => ActScreen(actId: s.pathParameters['id']!)),
+        _route('/activity/:id', (s) => ActivityScreen(activityId: s.pathParameters['id']!)),
       ],
-    );
+    ),
+    ShellRoute(
+      builder: (context, state, child) => _StaffShell(location: state.uri.path, child: child),
+      routes: [
+        _route('/staff/scan', (_) => const StaffScanScreen()),
+        _route('/staff/station', (_) => const StaffStationScreen()),
+      ],
+    ),
+    GoRoute(path: '/staff', redirect: (_, _) => '/staff/scan'),
+    _route('/organizer', (_) => const OrganizerScreen()),
+    _route('/dev', (_) => const DevMenuScreen()),
+    _route('/dev/gallery', (_) => const GalleryScreen()),
+  ],
+);
 
 class _TabShell extends StatelessWidget {
   const _TabShell({required this.location, required this.child});
@@ -122,7 +122,12 @@ class _Frame extends StatelessWidget {
   Widget build(BuildContext context) {
     return Material(
       color: AppColors.bg,
-      child: Column(children: [Expanded(child: body), bar]),
+      child: Column(
+        children: [
+          Expanded(child: body),
+          bar,
+        ],
+      ),
     );
   }
 }

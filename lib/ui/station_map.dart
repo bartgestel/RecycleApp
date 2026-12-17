@@ -9,7 +9,14 @@ import 'pressable_scale.dart';
 import 'txt.dart';
 
 class MapStation {
-  const MapStation({required this.id, required this.name, required this.label, required this.x, required this.y, required this.open});
+  const MapStation({
+    required this.id,
+    required this.name,
+    required this.label,
+    required this.x,
+    required this.y,
+    required this.open,
+  });
   final String id;
   final String name;
   final String label;
@@ -83,7 +90,12 @@ class StationMap extends StatelessWidget {
                   clipBehavior: Clip.none,
                   children: [
                     Positioned.fill(
-                      child: CustomPaint(painter: _MapPainter(highlight: highlight, route: route == null ? null : Offset(route.x, route.y))),
+                      child: CustomPaint(
+                        painter: _MapPainter(
+                          highlight: highlight,
+                          route: route == null ? null : Offset(route.x, route.y),
+                        ),
+                      ),
                     ),
                     for (final s in stations) _stationPin(s, w, h),
                     for (final m in meetPoints) ..._meetPin(m, w, h),
@@ -96,7 +108,10 @@ class StationMap extends StatelessWidget {
                           child: Center(
                             child: Container(
                               padding: const EdgeInsets.symmetric(vertical: 6, horizontal: 12),
-                              decoration: BoxDecoration(color: AppColors.ink, borderRadius: BorderRadius.circular(Radii.pill)),
+                              decoration: BoxDecoration(
+                                color: AppColors.ink,
+                                borderRadius: BorderRadius.circular(Radii.pill),
+                              ),
                               child: Txt(selected.label, variant: TextVariant.small, size: 13, color: AppColors.white),
                             ),
                           ),
@@ -123,7 +138,12 @@ class StationMap extends StatelessWidget {
       height: _touch,
       child: PressableScale(
         onTap: onStationTap == null ? null : () => onStationTap!(s.id),
-        semanticLabel: '${s.name}, ${isSelected ? 'selected' : s.open ? 'open' : 'closed'}',
+        semanticLabel:
+            '${s.name}, ${isSelected
+                ? 'selected'
+                : s.open
+                ? 'open'
+                : 'closed'}',
         child: OverflowBox(
           minWidth: 0,
           minHeight: 0,
@@ -206,15 +226,22 @@ class _MapPainter extends CustomPainter {
     for (final z in FestivalMapGeometry.zones) {
       final isStage = z.kind == MapZoneKind.stage;
       final dim = highlight == MapHighlight.food || (highlight == MapHighlight.stages && !isStage);
-      final rect = RRect.fromRectAndRadius(Rect.fromLTWH(z.x * w, z.y * h, z.w * w, z.h * h), const Radius.circular(14));
+      final rect = RRect.fromRectAndRadius(
+        Rect.fromLTWH(z.x * w, z.y * h, z.w * w, z.h * h),
+        const Radius.circular(14),
+      );
       final color = isStage ? MapColors.stage : MapColors.zone;
       canvas.drawRRect(rect, Paint()..color = color.withValues(alpha: dim ? 0.5 : 1));
       if (highlight == MapHighlight.stages && isStage) canvas.drawRRect(rect, inkStroke);
     }
     for (final z in FestivalMapGeometry.zones) {
       final isStage = z.kind == MapZoneKind.stage;
-      _label(canvas, z.label, Offset(z.x * w + (isStage ? 12 : 10), z.y * h + (isStage ? 22 : 20)),
-          isStage ? MapColors.stageLabel : MapColors.zoneLabel);
+      _label(
+        canvas,
+        z.label,
+        Offset(z.x * w + (isStage ? 12 : 10), z.y * h + (isStage ? 22 : 20)),
+        isStage ? MapColors.stageLabel : MapColors.zoneLabel,
+      );
     }
 
     final food = Offset(FestivalMapGeometry.foodCenter.dx * w, FestivalMapGeometry.foodCenter.dy * h);
@@ -225,7 +252,11 @@ class _MapPainter extends CustomPainter {
 
     final water = Offset(FestivalMapGeometry.waterCenter.dx * w, FestivalMapGeometry.waterCenter.dy * h);
     canvas.drawOval(
-      Rect.fromCenter(center: water, width: FestivalMapGeometry.waterRadius.dx * w * 2, height: FestivalMapGeometry.waterRadius.dy * h * 2),
+      Rect.fromCenter(
+        center: water,
+        width: FestivalMapGeometry.waterRadius.dx * w * 2,
+        height: FestivalMapGeometry.waterRadius.dy * h * 2,
+      ),
       Paint()..color = MapColors.water,
     );
 
@@ -273,7 +304,10 @@ class _MapPainter extends CustomPainter {
 
   void _label(Canvas canvas, String text, Offset baseline, Color color, {bool center = false}) {
     final tp = TextPainter(
-      text: TextSpan(text: text, style: textStyle(TextVariant.tiny, color: color, height: 1)),
+      text: TextSpan(
+        text: text,
+        style: textStyle(TextVariant.tiny, color: color, height: 1),
+      ),
       textDirection: TextDirection.ltr,
     )..layout();
     final dx = center ? baseline.dx - tp.width / 2 : baseline.dx;

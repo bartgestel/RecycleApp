@@ -74,8 +74,8 @@ class QuestsScreen extends ConsumerWidget {
               right: q.done
                   ? const Pill('Done', bg: AppColors.mint, fontSize: 14)
                   : q.reward == null
-                      ? null
-                      : Pill(rewardLabel(q.reward!), bg: AppColors.yellow, fontSize: 14),
+                  ? null
+                  : Pill(rewardLabel(q.reward!), bg: AppColors.yellow, fontSize: 14),
             );
           }(),
       ],

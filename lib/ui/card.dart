@@ -73,6 +73,9 @@ class AppCard extends StatelessWidget {
     final body = onTap == null
         ? (semanticLabel == null ? box : Semantics(container: true, label: semanticLabel, child: box))
         : PressableScale(onTap: onTap, semanticLabel: semanticLabel, child: box);
-    return Padding(padding: EdgeInsets.only(bottom: gap), child: body);
+    return Padding(
+      padding: EdgeInsets.only(bottom: gap),
+      child: body,
+    );
   }
 }

@@ -76,5 +76,6 @@ class MockCheckInRepo implements CheckInRepo {
 
 class MockTournamentProvider implements TournamentProvider {
   @override
-  Future<Bracket?> bracket(String activityId) async => seed.brackets.where((b) => b.activityId == activityId).firstOrNull;
+  Future<Bracket?> bracket(String activityId) async =>
+      seed.brackets.where((b) => b.activityId == activityId).firstOrNull;
 }

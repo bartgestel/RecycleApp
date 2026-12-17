@@ -38,7 +38,13 @@ class ErrorCard extends StatelessWidget {
           Txt(message, variant: TextVariant.bodyStrong),
           if (onRetry != null) ...[
             const SizedBox(height: 10),
-            AppButton(label: 'Try again', variant: ButtonVariant.secondary, icon: Ic.refreshCw, height: 44, onTap: onRetry),
+            AppButton(
+              label: 'Try again',
+              variant: ButtonVariant.secondary,
+              icon: Ic.refreshCw,
+              height: 44,
+              onTap: onRetry,
+            ),
           ],
         ],
       ),

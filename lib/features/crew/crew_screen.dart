@@ -33,7 +33,8 @@ class CrewScreen extends ConsumerWidget {
       header: const Header(title: 'Crew', right: DayPill()),
       children: [
         if (teamsAsync.isLoading) const LoadingCard(label: 'Loading teams'),
-        if (teamsAsync.hasError) ErrorCard(message: 'Team scores could not load.', onRetry: () => ref.invalidate(teamsProvider)),
+        if (teamsAsync.hasError)
+          ErrorCard(message: 'Team scores could not load.', onRetry: () => ref.invalidate(teamsProvider)),
         if (myTeam != null)
           AppCard(
             bg: AppColors.yellow,
@@ -71,8 +72,11 @@ class CrewScreen extends ConsumerWidget {
                       children: [
                         SizedBox(
                           width: 74,
-                          child: Txt('Team ${t.name.label}',
-                              variant: TextVariant.small, weight: t.id == myTeam?.id ? FontWeight.w700 : FontWeight.w500),
+                          child: Txt(
+                            'Team ${t.name.label}',
+                            variant: TextVariant.small,
+                            weight: t.id == myTeam?.id ? FontWeight.w700 : FontWeight.w500,
+                          ),
                         ),
                         const SizedBox(width: 8),
                         Expanded(
@@ -87,10 +91,12 @@ class CrewScreen extends ConsumerWidget {
                         const SizedBox(width: 8),
                         SizedBox(
                           width: 36,
-                          child: Txt('${(teamProgress(t) * 100).round()}%',
-                              variant: TextVariant.small,
-                              weight: t.id == myTeam?.id ? FontWeight.w700 : FontWeight.w500,
-                              align: TextAlign.right),
+                          child: Txt(
+                            '${(teamProgress(t) * 100).round()}%',
+                            variant: TextVariant.small,
+                            weight: t.id == myTeam?.id ? FontWeight.w700 : FontWeight.w500,
+                            align: TextAlign.right,
+                          ),
                         ),
                       ],
                     ),
@@ -113,12 +119,17 @@ class CrewScreen extends ConsumerWidget {
             return BigRow(
               title: f.name,
               titleWeight: FontWeight.w700,
-              subtitle: at == null ? 'Not checked in' : 'At ${at.meetPoint.name} · ${agoLabel(at.checkIn.at, crew.now)}',
+              subtitle: at == null
+                  ? 'Not checked in'
+                  : 'At ${at.meetPoint.name} · ${agoLabel(at.checkIn.at, crew.now)}',
               left: Avatar(initial: f.initial, bg: friendColor(f)),
-              right: at == null ? null : Pill('${at.meetPoint.walkMinutes} min walk', bg: AppColors.yellow, fontSize: 14),
+              right: at == null
+                  ? null
+                  : Pill('${at.meetPoint.walkMinutes} min walk', bg: AppColors.yellow, fontSize: 14),
             );
           }(),
-        if (crew != null && crew.friends.isEmpty) const EmptyCard(title: 'No friends yet', sub: 'Link friends at the info stand.'),
+        if (crew != null && crew.friends.isEmpty)
+          const EmptyCard(title: 'No friends yet', sub: 'Link friends at the info stand.'),
         BigRow(
           title: "Today's quests",
           subtitle: '$questsDone of ${quests.length} done',

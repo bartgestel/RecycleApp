@@ -49,27 +49,31 @@ class MockBackend {
     final place = seed.stations.where((s) => s.id == handIn.stationId).firstOrNull?.shortName ?? 'Station';
     if (reward.tickets > 0) {
       l.tickets += reward.tickets;
-      l.history.add(Transaction(
-        id: 'tx-${++_txSeq}',
-        kind: TransactionKind.ticket,
-        amount: reward.tickets,
-        title: '${itemLabels[handIn.item]!.short} handed in',
-        place: place,
-        at: handIn.at,
-        item: handIn.item,
-      ));
+      l.history.add(
+        Transaction(
+          id: 'tx-${++_txSeq}',
+          kind: TransactionKind.ticket,
+          amount: reward.tickets,
+          title: '${itemLabels[handIn.item]!.short} handed in',
+          place: place,
+          at: handIn.at,
+          item: handIn.item,
+        ),
+      );
     }
     if (reward.munten > 0) {
       l.munten += reward.munten;
-      l.history.add(Transaction(
-        id: 'tx-${++_txSeq}',
-        kind: TransactionKind.munten,
-        amount: reward.munten,
-        title: itemLabels[handIn.item]!.short,
-        place: place,
-        at: handIn.at,
-        item: handIn.item,
-      ));
+      l.history.add(
+        Transaction(
+          id: 'tx-${++_txSeq}',
+          kind: TransactionKind.munten,
+          amount: reward.munten,
+          title: itemLabels[handIn.item]!.short,
+          place: place,
+          at: handIn.at,
+          item: handIn.item,
+        ),
+      );
     }
 
     final teamId = _braceletTeam[handIn.braceletId];
@@ -89,13 +93,29 @@ class MockBackend {
     final at = _clock();
     if (reward.cost.munten > 0) {
       l.munten -= reward.cost.munten;
-      l.history.add(Transaction(
-          id: 'tx-${++_txSeq}', kind: TransactionKind.munten, amount: -reward.cost.munten, title: reward.title, place: 'reward', at: at));
+      l.history.add(
+        Transaction(
+          id: 'tx-${++_txSeq}',
+          kind: TransactionKind.munten,
+          amount: -reward.cost.munten,
+          title: reward.title,
+          place: 'reward',
+          at: at,
+        ),
+      );
     }
     if (reward.cost.tickets > 0) {
       l.tickets -= reward.cost.tickets;
-      l.history.add(Transaction(
-          id: 'tx-${++_txSeq}', kind: TransactionKind.ticket, amount: -reward.cost.tickets, title: reward.title, place: 'reward', at: at));
+      l.history.add(
+        Transaction(
+          id: 'tx-${++_txSeq}',
+          kind: TransactionKind.ticket,
+          amount: -reward.cost.tickets,
+          title: reward.title,
+          place: 'reward',
+          at: at,
+        ),
+      );
     }
     return wallet(braceletId);
   }

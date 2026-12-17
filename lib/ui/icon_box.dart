@@ -5,7 +5,14 @@ import 'icon.dart';
 
 /// Rounded square with a border and a centred icon.
 class IconBox extends StatelessWidget {
-  const IconBox(this.icon, {super.key, this.bg = AppColors.mint, this.size = 44, this.iconSize = 22, this.radius = Radii.iconBox});
+  const IconBox(
+    this.icon, {
+    super.key,
+    this.bg = AppColors.mint,
+    this.size = 44,
+    this.iconSize = 22,
+    this.radius = Radii.iconBox,
+  });
 
   final IconData icon;
   final Color bg;

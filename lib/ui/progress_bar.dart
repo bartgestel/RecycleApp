@@ -40,7 +40,11 @@ class ProgressBar extends StatelessWidget {
           borderRadius: BorderRadius.circular(((thin ? 6 : height) - bw).clamp(0, 999)),
           child: Align(
             alignment: Alignment.centerLeft,
-            child: FractionallySizedBox(widthFactor: v, heightFactor: 1, child: ColoredBox(color: fill)),
+            child: FractionallySizedBox(
+              widthFactor: v,
+              heightFactor: 1,
+              child: ColoredBox(color: fill),
+            ),
           ),
         ),
       ),

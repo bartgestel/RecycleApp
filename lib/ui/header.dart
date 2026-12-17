@@ -18,10 +18,7 @@ class Header extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final titleWidget = Semantics(
-      header: true,
-      child: Txt(title, variant: TextVariant.h1),
-    );
+    final titleWidget = Semantics(header: true, child: Txt(title, variant: TextVariant.h1));
     return Padding(
       padding: EdgeInsets.fromLTRB(Spacing.screenX, onBack == null ? Spacing.headerTop : 20, Spacing.screenX, 12),
       child: Row(

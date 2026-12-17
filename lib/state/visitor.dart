@@ -29,26 +29,28 @@ class VisitorState {
     Map<String, bool>? packed,
     Set<String>? plannedActivities,
     bool? homeReminder,
-  }) =>
-      VisitorState(
-        savedActs: savedActs ?? this.savedActs,
-        remindActs: remindActs ?? this.remindActs,
-        packed: packed ?? this.packed,
-        plannedActivities: plannedActivities ?? this.plannedActivities,
-        homeReminder: homeReminder ?? this.homeReminder,
-      );
+  }) => VisitorState(
+    savedActs: savedActs ?? this.savedActs,
+    remindActs: remindActs ?? this.remindActs,
+    packed: packed ?? this.packed,
+    plannedActivities: plannedActivities ?? this.plannedActivities,
+    homeReminder: homeReminder ?? this.homeReminder,
+  );
 
   Map<String, Object> toJson() => {
-        'savedActs': savedActs.toList(),
-        'remindActs': remindActs.toList(),
-        'packed': packed,
-        'plannedActivities': plannedActivities.toList(),
-        'homeReminder': homeReminder,
-      };
+    'savedActs': savedActs.toList(),
+    'remindActs': remindActs.toList(),
+    'packed': packed,
+    'plannedActivities': plannedActivities.toList(),
+    'homeReminder': homeReminder,
+  };
 
   static VisitorState fromJson(Map<String, Object?> j) {
-    Set<String> set(String k, Set<String> fallback) => j[k] is List ? (j[k]! as List).whereType<String>().toSet() : fallback;
-    final packed = j['packed'] is Map ? (j['packed']! as Map).map((k, v) => MapEntry('$k', v == true)) : <String, bool>{};
+    Set<String> set(String k, Set<String> fallback) =>
+        j[k] is List ? (j[k]! as List).whereType<String>().toSet() : fallback;
+    final packed = j['packed'] is Map
+        ? (j['packed']! as Map).map((k, v) => MapEntry('$k', v == true))
+        : <String, bool>{};
     return VisitorState(
       savedActs: set('savedActs', seed.defaultSavedActs),
       remindActs: set('remindActs', const {}),
@@ -105,4 +107,3 @@ class SettableNotifier<T> extends Notifier<T> {
 
 /// Station the map highlights a route to (set by "Show route").
 final routeToProvider = NotifierProvider<SettableNotifier<String?>, String?>(() => SettableNotifier<String?>(null));
-

@@ -31,14 +31,21 @@ class HandInScreen extends ConsumerWidget {
     final team = teams.where((t) => t.id == me?.teamId).firstOrNull;
 
     if (handIns.isLoading) {
-      return const AppScreen(children: [SizedBox(height: 24), LoadingCard(label: 'Loading your hand-in')]);
+      return const AppScreen(
+        children: [
+          SizedBox(height: 24),
+          LoadingCard(label: 'Loading your hand-in'),
+        ],
+      );
     }
     if (handIn == null) {
-      return AppScreen(children: [
-        const SizedBox(height: 24),
-        const EmptyCard(title: 'No hand-in yet', sub: 'Tap your bracelet at a station to hand in a bag.'),
-        AppButton(label: 'Back to the map', onTap: () => context.go('/map')),
-      ]);
+      return AppScreen(
+        children: [
+          const SizedBox(height: 24),
+          const EmptyCard(title: 'No hand-in yet', sub: 'Tap your bracelet at a station to hand in a bag.'),
+          AppButton(label: 'Back to the map', onTap: () => context.go('/map')),
+        ],
+      );
     }
 
     return AppScreen(
@@ -63,7 +70,10 @@ class HandInScreen extends ConsumerWidget {
             ),
           ),
         ),
-        Semantics(header: true, child: Txt(_headline[handIn.item]!, variant: TextVariant.stat, size: 30, align: TextAlign.center)),
+        Semantics(
+          header: true,
+          child: Txt(_headline[handIn.item]!, variant: TextVariant.stat, size: 30, align: TextAlign.center),
+        ),
         Padding(
           padding: const EdgeInsets.only(top: 4, bottom: 14),
           child: Txt('${station?.name ?? 'Station'} · ${formatTime(handIn.at)}', size: 14, align: TextAlign.center),
@@ -88,7 +98,11 @@ class HandInScreen extends ConsumerWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Txt(handIn.item == ItemType.ashtray ? 'Take a fresh ashtray' : 'Take a fresh bag', variant: TextVariant.h3, size: 19),
+                    Txt(
+                      handIn.item == ItemType.ashtray ? 'Take a fresh ashtray' : 'Take a fresh bag',
+                      variant: TextVariant.h3,
+                      size: 19,
+                    ),
                     const Txt('Grab one from the stack at the station.', size: 14),
                   ],
                 ),

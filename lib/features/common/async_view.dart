@@ -28,7 +28,10 @@ class AsyncView<T> extends StatelessWidget {
       if (!value.hasError) return builder(data);
       return Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [ErrorCard(message: errorMessage, onRetry: onRetry), builder(data)],
+        children: [
+          ErrorCard(message: errorMessage, onRetry: onRetry),
+          builder(data),
+        ],
       );
     }
     if (value.hasError) return ErrorCard(message: errorMessage, onRetry: onRetry);

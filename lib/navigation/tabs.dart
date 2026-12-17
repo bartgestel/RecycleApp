@@ -13,10 +13,7 @@ const appTabItems = [
   BarItem(AppTab.lineup, 'Lineup', Ic.music),
 ];
 
-const staffTabItems = [
-  BarItem(StaffTab.scan, 'Scan', Ic.nfc),
-  BarItem(StaffTab.station, 'Station', Ic.trash2),
-];
+const staffTabItems = [BarItem(StaffTab.scan, 'Scan', Ic.nfc), BarItem(StaffTab.station, 'Station', Ic.trash2)];
 
 const tabRoot = {
   AppTab.map: '/map',

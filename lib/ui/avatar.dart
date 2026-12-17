@@ -55,7 +55,10 @@ class AvatarRow extends StatelessWidget {
         child: Stack(
           children: [
             for (var i = 0; i < people.length; i++)
-              Positioned(left: step * i, child: Avatar(initial: people[i].initial, bg: people[i].color, size: size)),
+              Positioned(
+                left: step * i,
+                child: Avatar(initial: people[i].initial, bg: people[i].color, size: size),
+              ),
           ],
         ),
       ),

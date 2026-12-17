@@ -21,7 +21,5 @@ abstract final class AppConfig {
 
 List<String> festivalDates({String start = AppConfig.festivalStart, int days = AppConfig.festivalDays}) {
   final base = DateTime.parse('${start}T00:00:00Z');
-  return [
-    for (var i = 0; i < days; i++) base.add(Duration(days: i)).toIso8601String().substring(0, 10),
-  ];
+  return [for (var i = 0; i < days; i++) base.add(Duration(days: i)).toIso8601String().substring(0, 10)];
 }

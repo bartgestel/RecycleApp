@@ -93,22 +93,22 @@ class HandIn {
       HandIn(id: id, braceletId: braceletId, stationId: stationId, item: item, at: at, synced: synced ?? this.synced);
 
   Map<String, Object> toJson() => {
-        'id': id,
-        'braceletId': braceletId,
-        'stationId': stationId,
-        'item': item.name,
-        'at': at.toUtc().toIso8601String(),
-        'synced': synced,
-      };
+    'id': id,
+    'braceletId': braceletId,
+    'stationId': stationId,
+    'item': item.name,
+    'at': at.toUtc().toIso8601String(),
+    'synced': synced,
+  };
 
   static HandIn fromJson(Map<String, Object?> json) => HandIn(
-        id: json['id']! as String,
-        braceletId: json['braceletId']! as String,
-        stationId: json['stationId']! as String,
-        item: ItemType.values.byName(json['item']! as String),
-        at: DateTime.parse(json['at']! as String),
-        synced: json['synced'] as bool? ?? false,
-      );
+    id: json['id']! as String,
+    braceletId: json['braceletId']! as String,
+    stationId: json['stationId']! as String,
+    item: ItemType.values.byName(json['item']! as String),
+    at: DateTime.parse(json['at']! as String),
+    synced: json['synced'] as bool? ?? false,
+  );
 }
 
 enum TransactionKind { ticket, munten }
@@ -295,7 +295,14 @@ class Friend {
 }
 
 class Quest {
-  const Quest({required this.id, required this.title, this.sub, required this.progress, required this.target, this.reward});
+  const Quest({
+    required this.id,
+    required this.title,
+    this.sub,
+    required this.progress,
+    required this.target,
+    this.reward,
+  });
   final String id;
   final String title;
   final String? sub;

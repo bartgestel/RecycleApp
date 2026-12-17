@@ -38,13 +38,7 @@ class Txt extends StatelessWidget {
       maxLines: maxLines,
       overflow: maxLines == null ? null : TextOverflow.ellipsis,
       semanticsLabel: semanticsLabel,
-      style: textStyle(
-        variant,
-        size: size,
-        weight: weight,
-        height: height,
-        color: muted ? AppColors.textMuted : color,
-      ),
+      style: textStyle(variant, size: size, weight: weight, height: height, color: muted ? AppColors.textMuted : color),
     );
   }
 }

@@ -78,7 +78,12 @@ class _CheckInScreenState extends ConsumerState<CheckInScreen> {
                             Txt(m.name, variant: TextVariant.h2, size: 20),
                             const SizedBox(height: 2),
                             if (here.isEmpty)
-                              Txt('${m.walkMinutes} min walk', variant: TextVariant.small, weight: FontWeight.w500, muted: true)
+                              Txt(
+                                '${m.walkMinutes} min walk',
+                                variant: TextVariant.small,
+                                weight: FontWeight.w500,
+                                muted: true,
+                              )
                             else
                               for (final f in here)
                                 Row(
@@ -118,7 +123,8 @@ class _CheckInScreenState extends ConsumerState<CheckInScreen> {
           ),
           const SizedBox(height: 10),
         ],
-        if (_failed && selected != null) ErrorCard(message: 'Check in failed. Try again.', onRetry: () => _confirm(selected.id)),
+        if (_failed && selected != null)
+          ErrorCard(message: 'Check in failed. Try again.', onRetry: () => _confirm(selected.id)),
         if (crew?.mine != null)
           AppButton(label: 'Check out', variant: ButtonVariant.secondary, height: 44, onTap: () => checkOut(ref))
         else

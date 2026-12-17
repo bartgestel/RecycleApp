@@ -102,7 +102,13 @@ abstract final class FestivalMapGeometry {
   static const foodRadiusFactor = 0.1;
   static const waterCenter = Offset(0.28, 0.27);
   static const waterRadius = Offset(0.14, 0.07);
-  static const roadPath = [Offset(0.15, 0.1), Offset(0.15, 0.38), Offset(0.4, 0.7), Offset(0.62, 0.5), Offset(0.8, 0.7)];
+  static const roadPath = [
+    Offset(0.15, 0.1),
+    Offset(0.15, 0.38),
+    Offset(0.4, 0.7),
+    Offset(0.62, 0.5),
+    Offset(0.8, 0.7),
+  ];
   static const roadBranch = [Offset(0.4, 0.7), Offset(0.18, 0.66)];
   static const you = Offset(0.38, 0.6);
 }

@@ -61,7 +61,10 @@ class _StationScreenState extends ConsumerState<StationScreen> {
       children: [
         if (async.isLoading) const LoadingCard(label: 'Loading station'),
         if (async.hasError)
-          ErrorCard(message: 'This station could not load.', onRetry: () => ref.invalidate(stationProvider(widget.stationId))),
+          ErrorCard(
+            message: 'This station could not load.',
+            onRetry: () => ref.invalidate(stationProvider(widget.stationId)),
+          ),
         if (async.hasValue && s == null) const ErrorCard(message: 'This station does not exist.'),
         if (s != null) ...[
           AppCard(
@@ -76,8 +79,11 @@ class _StationScreenState extends ConsumerState<StationScreen> {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Txt(queueLabel(s), variant: TextVariant.h3),
-                      Txt('${s.open ? 'Open until ${s.closesAt}' : 'Closed since ${s.closesAt}'} · ${s.walkMinutes} min walk',
-                          variant: TextVariant.body, size: 15),
+                      Txt(
+                        '${s.open ? 'Open until ${s.closesAt}' : 'Closed since ${s.closesAt}'} · ${s.walkMinutes} min walk',
+                        variant: TextVariant.body,
+                        size: 15,
+                      ),
                     ],
                   ),
                 ),

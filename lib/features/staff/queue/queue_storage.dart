@@ -60,11 +60,13 @@ abstract class _JsonQueueStorage implements QueueStorage {
   @override
   Future<void> markSynced(String id) async {
     final d = await _read();
-    await _write(QueueData(
-      items: [for (final h in d.items) h.id == id ? h.copyWith(synced: true) : h],
-      offlineSince: d.offlineSince,
-      initialized: true,
-    ));
+    await _write(
+      QueueData(
+        items: [for (final h in d.items) h.id == id ? h.copyWith(synced: true) : h],
+        offlineSince: d.offlineSince,
+        initialized: true,
+      ),
+    );
   }
 
   @override
@@ -75,9 +77,9 @@ abstract class _JsonQueueStorage implements QueueStorage {
 }
 
 String encodeQueue(QueueData d) => jsonEncode({
-      'items': [for (final h in d.items) h.toJson()],
-      'offlineSince': d.offlineSince?.toUtc().toIso8601String(),
-    });
+  'items': [for (final h in d.items) h.toJson()],
+  'offlineSince': d.offlineSince?.toUtc().toIso8601String(),
+});
 
 QueueData decodeQueue(String raw) {
   final j = (jsonDecode(raw) as Map).cast<String, Object?>();

@@ -23,19 +23,14 @@ class DevMenuScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => AppScreen(
-        header: Header(title: 'Dev menu', onBack: () => context.go('/map')),
-        children: [
-          const Padding(
-            padding: EdgeInsets.only(bottom: 12),
-            child: Txt('Hidden entries for staff, organizers and testing.'),
-          ),
-          for (final l in _links)
-            ListRow(
-              title: l.title,
-              subtitle: l.sub,
-              right: const AppIcon(Ic.arrowRight),
-              onTap: () => context.go(l.route),
-            ),
-        ],
-      );
+    header: Header(title: 'Dev menu', onBack: () => context.go('/map')),
+    children: [
+      const Padding(
+        padding: EdgeInsets.only(bottom: 12),
+        child: Txt('Hidden entries for staff, organizers and testing.'),
+      ),
+      for (final l in _links)
+        ListRow(title: l.title, subtitle: l.sub, right: const AppIcon(Ic.arrowRight), onTap: () => context.go(l.route)),
+    ],
+  );
 }

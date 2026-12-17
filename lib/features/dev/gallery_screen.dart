@@ -71,11 +71,17 @@ class _GalleryScreenState extends State<GalleryScreen> {
         const SizedBox(height: 12),
         const Row(
           children: [
-            Expanded(child: StatTile(value: '214', label: 'Trash bags', bg: AppColors.yellow)),
+            Expanded(
+              child: StatTile(value: '214', label: 'Trash bags', bg: AppColors.yellow),
+            ),
             SizedBox(width: 10),
-            Expanded(child: StatTile(value: '96', label: 'Can bags', bg: AppColors.mint)),
+            Expanded(
+              child: StatTile(value: '96', label: 'Can bags', bg: AppColors.mint),
+            ),
             SizedBox(width: 10),
-            Expanded(child: StatTile(value: '31', label: 'Ashtrays', bg: AppColors.pink)),
+            Expanded(
+              child: StatTile(value: '31', label: 'Ashtrays', bg: AppColors.pink),
+            ),
           ],
         ),
         const SectionTitle('People', top: 12),

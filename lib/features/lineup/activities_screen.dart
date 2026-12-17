@@ -31,7 +31,8 @@ class ActivitiesScreen extends ConsumerWidget {
           if (async.hasError && list == null)
             ErrorCard(message: 'Could not load activities.', onRetry: () => ref.invalidate(activitiesProvider)),
           if (list != null && list.isEmpty) const EmptyCard(title: 'No activities planned yet'),
-          for (final a in list ?? const <Activity>[]) ActivityCard(activity: a, onTap: () => context.go('/activity/${a.id}')),
+          for (final a in list ?? const <Activity>[])
+            ActivityCard(activity: a, onTap: () => context.go('/activity/${a.id}')),
         ],
       ),
     );

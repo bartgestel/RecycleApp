@@ -19,10 +19,10 @@ const stageAccent = {
 };
 
 Color badgeColor(BadgeTone t) => switch (t) {
-      BadgeTone.yellow => AppColors.yellow,
-      BadgeTone.mint => AppColors.mint,
-      BadgeTone.white => AppColors.white,
-    };
+  BadgeTone.yellow => AppColors.yellow,
+  BadgeTone.mint => AppColors.mint,
+  BadgeTone.white => AppColors.white,
+};
 
 /// Current festival time, refreshed every 30 seconds so progress and labels stay fresh.
 class FestivalNow extends ConsumerStatefulWidget {
@@ -68,11 +68,17 @@ class LineupHeader extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        Header(title: 'Lineup', right: Pill(time, shadow: true, fontSize: 15, semanticLabel: 'Festival time $time')),
+        Header(
+          title: 'Lineup',
+          right: Pill(time, shadow: true, fontSize: 15, semanticLabel: 'Festival time $time'),
+        ),
         Padding(
           padding: const EdgeInsets.symmetric(horizontal: Spacing.screenX),
           child: Segmented<LineupSegment>(
-            options: const [SegmentedOption(LineupSegment.music, 'Music'), SegmentedOption(LineupSegment.activities, 'Activities')],
+            options: const [
+              SegmentedOption(LineupSegment.music, 'Music'),
+              SegmentedOption(LineupSegment.activities, 'Activities'),
+            ],
             value: segment,
             onChange: (s) => context.go(s == LineupSegment.music ? '/lineup' : '/lineup/activities'),
           ),
@@ -109,7 +115,8 @@ class NowPlayingCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final meta = '${act.stage.label} · ${formatTime(act.start)} to ${formatTime(act.end)} · ${act.walkMinutes} min walk';
+    final meta =
+        '${act.stage.label} · ${formatTime(act.start)} to ${formatTime(act.end)} · ${act.walkMinutes} min walk';
     return Stack(
       children: [
         AppCard(
@@ -121,7 +128,13 @@ class NowPlayingCard extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              const Row(children: [Pill('PLAYING NOW', bg: AppColors.orange, fontSize: 14), Spacer(), SizedBox(height: 44)]),
+              const Row(
+                children: [
+                  Pill('PLAYING NOW', bg: AppColors.orange, fontSize: 14),
+                  Spacer(),
+                  SizedBox(height: 44),
+                ],
+              ),
               const SizedBox(height: 10),
               Txt(act.name, variant: TextVariant.hero, size: 34),
               const SizedBox(height: 8),
@@ -193,7 +206,12 @@ class LineupRow extends StatelessWidget {
                     ),
                   ),
                 ),
-                Positioned(right: 12, top: 0, bottom: 0, child: Center(child: SaveActHeart(act: act))),
+                Positioned(
+                  right: 12,
+                  top: 0,
+                  bottom: 0,
+                  child: Center(child: SaveActHeart(act: act)),
+                ),
               ],
             ),
           ),
@@ -245,7 +263,9 @@ class ActionButton extends StatelessWidget {
           children: [
             AppIcon(icon, size: 22, color: fg),
             const SizedBox(width: 12),
-            Flexible(child: Txt(label, variant: TextVariant.bodyStrong, size: 17, color: fg)),
+            Flexible(
+              child: Txt(label, variant: TextVariant.bodyStrong, size: 17, color: fg),
+            ),
           ],
         ),
       ),

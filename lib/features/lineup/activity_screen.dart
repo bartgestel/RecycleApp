@@ -51,7 +51,9 @@ class _ActivityScreenState extends ConsumerState<ActivityScreen> {
     if (a == null) {
       return AppScreen(
         header: header,
-        children: [if (async.isLoading) const LoadingCard() else const EmptyCard(title: 'This activity is not planned anymore')],
+        children: [
+          if (async.isLoading) const LoadingCard() else const EmptyCard(title: 'This activity is not planned anymore'),
+        ],
       );
     }
     final left = spotsLeft(a);
@@ -84,7 +86,11 @@ class _ActivityScreenState extends ConsumerState<ActivityScreen> {
           selected: planned,
           onTap: () => ref.read(visitorProvider.notifier).togglePlanned(id),
         ),
-        ActionButton(icon: Ic.users, label: _inviteCopied ? 'Invite copied' : 'Invite a friend', onTap: () => _invite(a)),
+        ActionButton(
+          icon: Ic.users,
+          label: _inviteCopied ? 'Invite copied' : 'Invite a friend',
+          onTap: () => _invite(a),
+        ),
       ],
     );
   }
@@ -104,7 +110,9 @@ class _FirstMatchCard extends StatelessWidget {
         children: [
           const Row(
             children: [
-              Expanded(child: Txt('YOUR FIRST MATCH', variant: TextVariant.small, size: 13, weight: FontWeight.w500)),
+              Expanded(
+                child: Txt('YOUR FIRST MATCH', variant: TextVariant.small, size: 13, weight: FontWeight.w500),
+              ),
               Pill('Registered', bg: AppColors.mint, fontSize: 14),
             ],
           ),

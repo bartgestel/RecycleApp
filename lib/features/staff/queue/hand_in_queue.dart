@@ -41,7 +41,7 @@ class SyncResult {
 /// that overlap share one run, and the backend ignores ids it has already seen.
 class HandInQueue extends ChangeNotifier {
   HandInQueue(this._storage, this._submit, {DateTime Function()? clock, this.seed})
-      : _clock = clock ?? (() => DateTime.now().toUtc());
+    : _clock = clock ?? (() => DateTime.now().toUtc());
 
   final QueueStorage _storage;
   final SubmitHandIn _submit;
@@ -60,32 +60,32 @@ class HandInQueue extends ChangeNotifier {
   final _syncListeners = <void Function(List<HandIn>)>[];
 
   QueueSnapshot get snapshot => QueueSnapshot(
-        loaded: _loaded,
-        items: List.unmodifiable(_items),
-        offlineSince: _offlineSince,
-        syncing: _running != null,
-        lastSyncAt: _lastSyncAt,
-        lastError: _lastError,
-      );
+    loaded: _loaded,
+    items: List.unmodifiable(_items),
+    offlineSince: _offlineSince,
+    syncing: _running != null,
+    lastSyncAt: _lastSyncAt,
+    lastError: _lastError,
+  );
 
   List<HandIn> get pendingItems => _items.where((h) => !h.synced).toList();
 
   /// Loads the stored queue once. Every other method waits for it.
   Future<void> ready() => _loading ??= () async {
-        var data = await _storage.load();
-        final s = seed;
-        if (!data.initialized && s != null) {
-          for (final h in s.items) {
-            await _storage.add(h);
-          }
-          await _storage.setOfflineSince(s.offlineSince);
-          data = await _storage.load();
-        }
-        _items = [...data.items];
-        _offlineSince = data.offlineSince;
-        _loaded = true;
-        notifyListeners();
-      }();
+    var data = await _storage.load();
+    final s = seed;
+    if (!data.initialized && s != null) {
+      for (final h in s.items) {
+        await _storage.add(h);
+      }
+      await _storage.setOfflineSince(s.offlineSince);
+      data = await _storage.load();
+    }
+    _items = [...data.items];
+    _offlineSince = data.offlineSince;
+    _loaded = true;
+    notifyListeners();
+  }();
 
   /// Called with the hand-ins that reached the backend after each sync.
   VoidCallback onSynced(void Function(List<HandIn>) listener) {

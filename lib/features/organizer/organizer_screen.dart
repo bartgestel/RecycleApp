@@ -18,7 +18,8 @@ final overviewProvider = FutureProvider<FestivalOverview>((ref) => ref.watch(org
 /// Copies the CSV report so it can be pasted in a mail or a sheet.
 typedef ReportExporter = Future<void> Function(String csv);
 final reportExporterProvider = Provider<ReportExporter>(
-  (ref) => (csv) => Clipboard.setData(ClipboardData(text: csv)),
+  (ref) =>
+      (csv) => Clipboard.setData(ClipboardData(text: csv)),
 );
 
 class OrganizerScreen extends ConsumerStatefulWidget {
@@ -48,11 +49,7 @@ class _OrganizerScreenState extends ConsumerState<OrganizerScreen> {
     final progress = o == null ? 0.0 : festivalProgress(o);
     String count(ItemType t) => o == null ? '...' : formatCount(o.totals[t] ?? 0);
     return AppScreen(
-      header: Header(
-        title: 'Overview',
-        onBack: () => context.go('/dev'),
-        right: const Pill('Organizer', fontSize: 14),
-      ),
+      header: Header(title: 'Overview', onBack: () => context.go('/dev'), right: const Pill('Organizer', fontSize: 14)),
       children: [
         if (overview.hasError) const ErrorCard(message: 'Could not load the overview. Try again later.'),
         AppCard(
@@ -83,11 +80,17 @@ class _OrganizerScreenState extends ConsumerState<OrganizerScreen> {
           padding: const EdgeInsets.only(bottom: 12),
           child: Row(
             children: [
-              Expanded(child: _Stat(value: count(ItemType.trashBag), label: 'Trash bags', bg: AppColors.mint)),
+              Expanded(
+                child: _Stat(value: count(ItemType.trashBag), label: 'Trash bags', bg: AppColors.mint),
+              ),
               const SizedBox(width: 10),
-              Expanded(child: _Stat(value: count(ItemType.canBag), label: 'Can bags', bg: AppColors.pink)),
+              Expanded(
+                child: _Stat(value: count(ItemType.canBag), label: 'Can bags', bg: AppColors.pink),
+              ),
               const SizedBox(width: 10),
-              Expanded(child: _Stat(value: count(ItemType.ashtray), label: 'Ashtrays', bg: AppColors.orange)),
+              Expanded(
+                child: _Stat(value: count(ItemType.ashtray), label: 'Ashtrays', bg: AppColors.orange),
+              ),
             ],
           ),
         ),
@@ -105,8 +108,12 @@ class _OrganizerScreenState extends ConsumerState<OrganizerScreen> {
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
                         Txt(s.name, variant: TextVariant.bodyStrong, size: 15),
-                        Txt(formatCount(s.count), variant: TextVariant.bodyStrong, size: 15,
-                            semanticsLabel: '${s.count} hand-ins'),
+                        Txt(
+                          formatCount(s.count),
+                          variant: TextVariant.bodyStrong,
+                          size: 15,
+                          semanticsLabel: '${s.count} hand-ins',
+                        ),
                       ],
                     ),
                   ),
@@ -143,20 +150,20 @@ class _Stat extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => AppCard(
-        bg: bg,
-        gap: 0,
-        padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 8),
-        semanticLabel: '$value $label',
-        child: ExcludeSemantics(
-          child: Column(
-            children: [
-              Txt(value, variant: TextVariant.stat, size: 24),
-              const SizedBox(height: 2),
-              Txt(label, variant: TextVariant.tiny, maxLines: 1),
-            ],
-          ),
-        ),
-      );
+    bg: bg,
+    gap: 0,
+    padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 8),
+    semanticLabel: '$value $label',
+    child: ExcludeSemantics(
+      child: Column(
+        children: [
+          Txt(value, variant: TextVariant.stat, size: 24),
+          const SizedBox(height: 2),
+          Txt(label, variant: TextVariant.tiny, maxLines: 1),
+        ],
+      ),
+    ),
+  );
 }
 
 class _TeamBars extends StatelessWidget {
@@ -165,38 +172,42 @@ class _TeamBars extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => AppCard(
-        padding: const EdgeInsets.fromLTRB(14, 12, 14, 12),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            Semantics(header: true, child: const Txt('Teams', variant: TextVariant.h3, size: 17)),
-            for (final t in rankTeams(teams))
-              Padding(
-                padding: const EdgeInsets.only(top: 8),
-                child: Row(
-                  children: [
-                    SizedBox(width: 84, child: Txt('Team ${t.name.label}', variant: TextVariant.small, maxLines: 1)),
-                    const SizedBox(width: 8),
-                    Expanded(
-                      child: ProgressBar(
-                        value: teamProgress(t),
-                        label: 'Team ${t.name.label}',
-                        fill: teamColor(t.name),
-                        height: 12,
-                        thin: true,
-                      ),
-                    ),
-                    const SizedBox(width: 8),
-                    SizedBox(
-                      width: 38,
-                      child: ExcludeSemantics(
-                        child: Txt('${(teamProgress(t) * 100).round()}%', variant: TextVariant.small, align: TextAlign.right),
-                      ),
-                    ),
-                  ],
+    padding: const EdgeInsets.fromLTRB(14, 12, 14, 12),
+    child: Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Semantics(header: true, child: const Txt('Teams', variant: TextVariant.h3, size: 17)),
+        for (final t in rankTeams(teams))
+          Padding(
+            padding: const EdgeInsets.only(top: 8),
+            child: Row(
+              children: [
+                SizedBox(width: 84, child: Txt('Team ${t.name.label}', variant: TextVariant.small, maxLines: 1)),
+                const SizedBox(width: 8),
+                Expanded(
+                  child: ProgressBar(
+                    value: teamProgress(t),
+                    label: 'Team ${t.name.label}',
+                    fill: teamColor(t.name),
+                    height: 12,
+                    thin: true,
+                  ),
                 ),
-              ),
-          ],
-        ),
-      );
+                const SizedBox(width: 8),
+                SizedBox(
+                  width: 38,
+                  child: ExcludeSemantics(
+                    child: Txt(
+                      '${(teamProgress(t) * 100).round()}%',
+                      variant: TextVariant.small,
+                      align: TextAlign.right,
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          ),
+      ],
+    ),
+  );
 }

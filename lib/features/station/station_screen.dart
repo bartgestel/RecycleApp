@@ -1,6 +1,6 @@
-import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../../domain/labels.dart';
 import '../../domain/rules.dart';
@@ -131,7 +131,7 @@ class _StationScreenState extends ConsumerState<StationScreen> {
                           child: Txt('${i + 1}', variant: TextVariant.bodyStrong, size: 15, height: 1),
                         ),
                         const SizedBox(width: 12),
-                        Txt(_steps[i], variant: TextVariant.bodyStrong, size: 15),
+                        Expanded(child: Txt(_steps[i], variant: TextVariant.bodyStrong, size: 15)),
                       ],
                     ),
                   ),

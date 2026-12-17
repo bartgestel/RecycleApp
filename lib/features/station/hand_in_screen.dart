@@ -1,6 +1,6 @@
-import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../../domain/rules.dart';
 import '../../domain/time.dart';
@@ -80,11 +80,13 @@ class HandInScreen extends ConsumerWidget {
         ),
         Padding(
           padding: const EdgeInsets.only(bottom: 18),
-          child: Row(
-            mainAxisAlignment: MainAxisAlignment.center,
+          child: Wrap(
+            alignment: WrapAlignment.center,
+            spacing: 10,
+            runSpacing: 8,
             children: [
               Pill(rewardLabel(rewardFor(handIn.item)), bg: AppColors.yellow, large: true),
-              if (team != null) ...[const SizedBox(width: 10), Pill('Team ${team.name.label} +1', large: true)],
+              if (team != null) Pill('Team ${team.name.label} +1', large: true),
             ],
           ),
         ),
@@ -119,7 +121,8 @@ class HandInScreen extends ConsumerWidget {
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
-                    Txt('Team ${team.name.label}', variant: TextVariant.bodyStrong, size: 15),
+                    Flexible(child: Txt('Team ${team.name.label}', variant: TextVariant.bodyStrong, size: 15)),
+                    const SizedBox(width: 8),
                     Txt('${team.bags} of ${team.goal} bags', variant: TextVariant.bodyStrong, size: 15),
                   ],
                 ),

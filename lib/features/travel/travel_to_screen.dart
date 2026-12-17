@@ -3,6 +3,7 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../domain/time.dart';
+import '../../domain/types.dart';
 import '../../state/queries.dart';
 import '../../state/visitor.dart';
 import '../../ui/ui.dart';
@@ -54,7 +55,7 @@ class _TravelToScreenState extends ConsumerState<TravelToScreen> {
             onRetry: () => ref.invalidate(tripsProvider(_from)),
           ),
         if (trips != null && trips.isEmpty) InlineNotice(text: 'No journeys found from $_from.'),
-        for (final t in trips ?? const []) TripCard(trip: t),
+        for (final t in trips ?? const <Trip>[]) TripCard(trip: t),
         if (weatherLine != null) WeatherNote(code: arrivalCode, text: weatherLine),
         if (weatherAsync.hasError && weather == null)
           InlineNotice(text: 'Weather is not available right now.', onRetry: () => ref.invalidate(forecastProvider)),

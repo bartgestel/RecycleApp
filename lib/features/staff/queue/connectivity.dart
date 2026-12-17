@@ -20,14 +20,12 @@ class ManualSignal extends ValueNotifier<bool> implements Signal {
 /// Device network state combined with a "simulate no signal" switch, so staff can show and test
 /// the offline flow on site. In demo mode the switch starts on, to match the designs.
 class AppSignal extends ChangeNotifier implements Signal {
-  AppSignal({required bool simulateOffline, Stream<List<cp.ConnectivityResult>>? changes}) : _simulated = simulateOffline {
-    _sub = (changes ?? _deviceChanges()).listen(
-      (r) {
-        _network = r.isEmpty || r.any((x) => x != cp.ConnectivityResult.none);
-        _update();
-      },
-      onError: (Object _) {},
-    );
+  AppSignal({required bool simulateOffline, Stream<List<cp.ConnectivityResult>>? changes})
+    : _simulated = simulateOffline {
+    _sub = (changes ?? _deviceChanges()).listen((r) {
+      _network = r.isEmpty || r.any((x) => x != cp.ConnectivityResult.none);
+      _update();
+    }, onError: (Object _) {});
   }
 
   static Stream<List<cp.ConnectivityResult>> _deviceChanges() {

@@ -32,7 +32,10 @@ class StaffHeader extends ConsumerWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     const Txt('STAFF MODE', variant: TextVariant.tiny, size: 13, color: AppColors.yellow),
-                    Semantics(header: true, child: Txt(title, variant: TextVariant.h2, size: 24, color: AppColors.white)),
+                    Semantics(
+                      header: true,
+                      child: Txt(title, variant: TextVariant.h2, size: 24, color: AppColors.white),
+                    ),
                   ],
                 ),
               ),
@@ -45,8 +48,12 @@ class StaffHeader extends ConsumerWidget {
                       color: online ? AppColors.mint : AppColors.pink,
                       borderRadius: BorderRadius.circular(Radii.pill),
                     ),
-                    child: Txt(online ? 'Online' : 'Offline', variant: TextVariant.bodyStrong, size: 15,
-                        color: online ? AppColors.ink : AppColors.white),
+                    child: Txt(
+                      online ? 'Online' : 'Offline',
+                      variant: TextVariant.bodyStrong,
+                      size: 15,
+                      color: online ? AppColors.ink : AppColors.white,
+                    ),
                   );
                   if (!staffDemoMode || signal is! AppSignal) {
                     return Semantics(label: online ? 'Online' : 'Offline, no signal', child: pill);
@@ -59,7 +66,10 @@ class StaffHeader extends ConsumerWidget {
                     child: GestureDetector(
                       behavior: HitTestBehavior.opaque,
                       onTap: signal.toggleSimulatedOffline,
-                      child: ConstrainedBox(constraints: const BoxConstraints(minHeight: 44), child: Center(child: pill)),
+                      child: ConstrainedBox(
+                        constraints: const BoxConstraints(minHeight: 44),
+                        child: Center(child: pill),
+                      ),
                     ),
                   );
                 },
@@ -153,7 +163,12 @@ class ItemChoice extends StatelessWidget {
                         children: [
                           AppIcon(_itemIcons[item]!, size: 34),
                           const SizedBox(height: 8),
-                          Txt(itemLabels[item]!.staff, variant: TextVariant.bodyStrong, size: 16, align: TextAlign.center),
+                          Txt(
+                            itemLabels[item]!.staff,
+                            variant: TextVariant.bodyStrong,
+                            size: 16,
+                            align: TextAlign.center,
+                          ),
                         ],
                       ),
                     ),
@@ -177,8 +192,13 @@ class ItemChoice extends StatelessWidget {
       sub: q.offlineSince != null ? 'No signal since ${formatTime(q.offlineSince!)}' : 'No signal',
     );
   }
-  if (q.pending > 0) return (title: waiting, sub: q.lastError != null ? 'Sync failed, trying again soon' : 'Sending now');
-  return (title: 'All hand-ins synced', sub: q.lastSyncAt != null ? 'Last sync ${formatTime(q.lastSyncAt!)}' : 'Online');
+  if (q.pending > 0) {
+    return (title: waiting, sub: q.lastError != null ? 'Sync failed, trying again soon' : 'Sending now');
+  }
+  return (
+    title: 'All hand-ins synced',
+    sub: q.lastSyncAt != null ? 'Last sync ${formatTime(q.lastSyncAt!)}' : 'Online',
+  );
 }
 
 /// Queue status with a manual Sync button that runs the same sync as the background job.
@@ -249,7 +269,8 @@ class ScanList extends StatelessWidget {
               children: [
                 for (final h in items)
                   Semantics(
-                    label: '${formatTime(h.at)}, bracelet ${h.braceletId}, ${itemLabels[h.item]!.staff}'
+                    label:
+                        '${formatTime(h.at)}, bracelet ${h.braceletId}, ${itemLabels[h.item]!.staff}'
                         '${h.synced ? '' : ', waiting to sync'}',
                     excludeSemantics: true,
                     child: Column(
@@ -278,7 +299,11 @@ class _DashedLine extends StatelessWidget {
   const _DashedLine();
 
   @override
-  Widget build(BuildContext context) => const SizedBox(height: 2, width: double.infinity, child: CustomPaint(painter: _DashPainter()));
+  Widget build(BuildContext context) => const SizedBox(
+    height: 2,
+    width: double.infinity,
+    child: CustomPaint(painter: _DashPainter()),
+  );
 }
 
 class _DashPainter extends CustomPainter {
@@ -297,4 +322,3 @@ class _DashPainter extends CustomPainter {
   @override
   bool shouldRepaint(covariant CustomPainter oldDelegate) => false;
 }
-

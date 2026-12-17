@@ -58,15 +58,17 @@ void Function() startAutoSync(
     online = next;
     clearRetry();
     attempt = 0;
-    unawaited(queue.ready().then((_) {
-      if (stopped) return;
-      if (next) {
-        unawaited(queue.setOfflineSince(null));
-        kick();
-      } else if (queue.snapshot.offlineSince == null) {
-        unawaited(queue.setOfflineSince(now()));
-      }
-    }));
+    unawaited(
+      queue.ready().then((_) {
+        if (stopped) return;
+        if (next) {
+          unawaited(queue.setOfflineSince(null));
+          kick();
+        } else if (queue.snapshot.offlineSince == null) {
+          unawaited(queue.setOfflineSince(now()));
+        }
+      }),
+    );
   }
 
   signal.addListener(onSignal);

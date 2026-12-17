@@ -34,7 +34,12 @@ class ActScreen extends ConsumerWidget {
         if (act == null) {
           return AppScreen(
             header: header,
-            children: [if (async.isLoading) const LoadingCard() else const EmptyCard(title: 'This act is not in the lineup anymore')],
+            children: [
+              if (async.isLoading)
+                const LoadingCard()
+              else
+                const EmptyCard(title: 'This act is not in the lineup anymore'),
+            ],
           );
         }
         final going = friends.where((f) => act.friendsGoing.contains(f.id)).toList();
@@ -50,7 +55,11 @@ class ActScreen extends ConsumerWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
-                  Txt('${act.stage.label} · ${formatTime(act.start)} to ${formatTime(act.end)}', variant: TextVariant.bodyStrong, size: 15),
+                  Txt(
+                    '${act.stage.label} · ${formatTime(act.start)} to ${formatTime(act.end)}',
+                    variant: TextVariant.bodyStrong,
+                    size: 15,
+                  ),
                   const SizedBox(height: 10),
                   ProgressBar(value: setProgress(act, at), label: 'Set progress', fill: AppColors.ink, height: 14),
                   const SizedBox(height: 10),
@@ -68,8 +77,17 @@ class ActScreen extends ConsumerWidget {
                   const SizedBox(height: 12),
                   Row(
                     children: [
-                      if (going.isNotEmpty) ...[AvatarRow(size: 32, people: [for (final f in going) person(f)]), const SizedBox(width: 12)],
-                      Expanded(child: Txt(friendsGoingLabel([for (final f in going) f.name]), variant: TextVariant.bodyStrong, size: 15)),
+                      if (going.isNotEmpty) ...[
+                        AvatarRow(size: 32, people: [for (final f in going) person(f)]),
+                        const SizedBox(width: 12),
+                      ],
+                      Expanded(
+                        child: Txt(
+                          friendsGoingLabel([for (final f in going) f.name]),
+                          variant: TextVariant.bodyStrong,
+                          size: 15,
+                        ),
+                      ),
                     ],
                   ),
                 ],
@@ -90,7 +108,13 @@ class ActScreen extends ConsumerWidget {
               hint: 'Get a reminder 15 minutes before the set starts',
               onTap: () => notifier.toggleRemind(act.id),
             ),
-            ActionButton(icon: Ic.navigation2, label: 'Show on map', bg: AppColors.ink, block: true, onTap: () => context.go('/map')),
+            ActionButton(
+              icon: Ic.navigation2,
+              label: 'Show on map',
+              bg: AppColors.ink,
+              block: true,
+              onTap: () => context.go('/map'),
+            ),
           ],
         );
       },

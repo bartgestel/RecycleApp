@@ -50,4 +50,3 @@ final braceletInfoProvider = FutureProvider.family<BraceletInfo, String>(
 final stationStatusProvider = FutureProvider<StationStatus>(
   (ref) => ref.watch(staffRepoProvider).station(staffStationId),
 );
-

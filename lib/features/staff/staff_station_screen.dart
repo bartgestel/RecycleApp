@@ -57,11 +57,17 @@ class _StaffStationScreenState extends ConsumerState<StaffStationScreen> {
                   padding: const EdgeInsets.only(bottom: 12),
                   child: Row(
                     children: [
-                      Expanded(child: StatTile(value: count(ItemType.trashBag), label: 'Trash bags', bg: AppColors.yellow)),
+                      Expanded(
+                        child: StatTile(value: count(ItemType.trashBag), label: 'Trash bags', bg: AppColors.yellow),
+                      ),
                       const SizedBox(width: 10),
-                      Expanded(child: StatTile(value: count(ItemType.canBag), label: 'Can bags', bg: AppColors.mint)),
+                      Expanded(
+                        child: StatTile(value: count(ItemType.canBag), label: 'Can bags', bg: AppColors.mint),
+                      ),
                       const SizedBox(width: 10),
-                      Expanded(child: StatTile(value: count(ItemType.ashtray), label: 'Ashtrays', bg: AppColors.pink)),
+                      Expanded(
+                        child: StatTile(value: count(ItemType.ashtray), label: 'Ashtrays', bg: AppColors.pink),
+                      ),
                     ],
                   ),
                 ),

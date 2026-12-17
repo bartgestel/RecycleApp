@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../data/interfaces.dart';
 import '../../domain/types.dart';
 import '../../state/actions.dart';
 import '../../state/queries.dart';
@@ -35,6 +36,7 @@ class _StaffScanScreenState extends ConsumerState<StaffScanScreen> {
   var _saved = false;
   var _failed = false;
   Timer? _timer;
+  late final NfcReader _reader = ref.read(nfcReaderProvider);
 
   @override
   void initState() {
@@ -46,7 +48,7 @@ class _StaffScanScreenState extends ConsumerState<StaffScanScreen> {
   void dispose() {
     _session++;
     _timer?.cancel();
-    unawaited(ref.read(nfcReaderProvider).cancel());
+    unawaited(_reader.cancel());
     super.dispose();
   }
 
@@ -56,7 +58,7 @@ class _StaffScanScreenState extends ConsumerState<StaffScanScreen> {
       _state = _ReadState.waiting;
       _braceletId = null;
     });
-    ref.read(nfcReaderProvider).readBracelet().then(
+    _reader.readBracelet().then(
       (b) {
         if (mounted && id == _session) {
           setState(() {
@@ -79,13 +81,17 @@ class _StaffScanScreenState extends ConsumerState<StaffScanScreen> {
       _failed = false;
     });
     try {
-      await ref.read(staffQueueProvider).enqueue(HandIn(
-            id: newHandInId(),
-            braceletId: braceletId,
-            stationId: staffStationId,
-            item: _item,
-            at: ref.read(clockProvider)(),
-          ));
+      await ref
+          .read(staffQueueProvider)
+          .enqueue(
+            HandIn(
+              id: newHandInId(),
+              braceletId: braceletId,
+              stationId: staffStationId,
+              item: _item,
+              at: ref.read(clockProvider)(),
+            ),
+          );
       if (!mounted) return;
       setState(() => _saved = true);
       _timer = Timer(savedPause, () {
@@ -123,15 +129,21 @@ class _StaffScanScreenState extends ConsumerState<StaffScanScreen> {
         if (_failed)
           Padding(
             padding: const EdgeInsets.only(bottom: 8),
-            child: Semantics(liveRegion: true, child: const Txt('Could not save on this phone. Try again.', variant: TextVariant.small)),
+            child: Semantics(
+              liveRegion: true,
+              child: const Txt('Could not save on this phone. Try again.', variant: TextVariant.small),
+            ),
           ),
         const Row(
           children: [
             AppIcon(Ic.refreshCw, size: 20),
             SizedBox(width: 8),
             Expanded(
-              child: Txt('Saved on this phone. Syncs when online. Ticket is added to the bracelet then.',
-                  variant: TextVariant.small, size: 14),
+              child: Txt(
+                'Saved on this phone. Syncs when online. Ticket is added to the bracelet then.',
+                variant: TextVariant.small,
+                size: 14,
+              ),
             ),
           ],
         ),
@@ -190,7 +202,10 @@ class _BraceletCard extends StatelessWidget {
           ),
           const SizedBox(width: 8),
           if (state == _ReadState.error)
-            SizedBox(width: 110, child: AppButton(label: 'Try again', variant: ButtonVariant.secondary, height: 44, onTap: onRetry))
+            SizedBox(
+              width: 110,
+              child: AppButton(label: 'Try again', variant: ButtonVariant.secondary, height: 44, onTap: onRetry),
+            )
           else
             Pill(read ? 'Read' : 'Waiting', fontSize: 14),
         ],

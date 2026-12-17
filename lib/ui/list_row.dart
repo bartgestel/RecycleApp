@@ -1,7 +1,7 @@
 import 'package:flutter/widgets.dart';
 
-import '../theme/typography.dart';
 import '../theme/tokens.dart';
+import '../theme/typography.dart';
 import 'card.dart';
 import 'txt.dart';
 

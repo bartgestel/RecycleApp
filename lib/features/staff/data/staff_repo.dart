@@ -77,12 +77,12 @@ class MockStaffRepo implements StaffRepo {
 
   @override
   Future<StationStatus> station(String stationId) async => StationStatus(
-        stationId: stationId,
-        baseCounts: _baseCounts,
-        stackBaseBags: 32 - bagCount(demoQueue),
-        stackCapacity: stackCapacity,
-        pickupRequested: _pickups.contains(stationId),
-      );
+    stationId: stationId,
+    baseCounts: _baseCounts,
+    stackBaseBags: 32 - bagCount(demoQueue),
+    stackCapacity: stackCapacity,
+    pickupRequested: _pickups.contains(stationId),
+  );
 
   @override
   Future<void> requestPickup(String stationId) async => _pickups.add(stationId);

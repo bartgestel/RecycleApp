@@ -37,6 +37,7 @@ export function minutesBetween(from: string | Date, to: string | Date): number {
 /** "5 min ago", "1 h ago" */
 export function agoLabel(iso: string, now: Date): string {
   const m = Math.max(0, minutesBetween(iso, now));
+  if (m < 1) return 'just now';
   if (m < 60) return `${m} min ago`;
   return `${Math.floor(m / 60)} h ago`;
 }

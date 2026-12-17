@@ -1,5 +1,3 @@
-import { Placeholder } from '@/ui';
+import { CrewScreen } from '@/features/crew/CrewScreen';
 
-export default function CrewScreen() {
-  return <Placeholder title="Crew" />;
-}
+export default CrewScreen;

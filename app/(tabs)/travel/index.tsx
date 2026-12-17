@@ -1,5 +1,3 @@
-import { Placeholder } from '@/ui';
+import { TravelToScreen } from '@/features/travel/TravelToScreen';
 
-export default function TravelToScreen() {
-  return <Placeholder title="Travel" />;
-}
+export default TravelToScreen;

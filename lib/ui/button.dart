@@ -21,6 +21,7 @@ class AppButton extends StatelessWidget {
     this.shadow = false,
     this.enabled = true,
     this.semanticLabel,
+    this.expand = true,
   });
 
   final String label;
@@ -32,6 +33,9 @@ class AppButton extends StatelessWidget {
   final bool shadow;
   final bool enabled;
   final String? semanticLabel;
+
+  /// false sizes the button to its label instead of the full width.
+  final bool expand;
 
   @override
   Widget build(BuildContext context) {
@@ -56,10 +60,12 @@ class AppButton extends StatelessWidget {
             boxShadow: shadow ? const [BoxShadow(color: AppColors.ink, offset: HardShadow.offset)] : null,
           ),
           child: Row(
+            mainAxisSize: expand ? MainAxisSize.max : MainAxisSize.min,
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
               if (icon != null) ...[AppIcon(icon!, size: 22, color: fg), const SizedBox(width: 8)],
               Flexible(
+                fit: FlexFit.loose,
                 child: Txt(label, variant: TextVariant.bodyStrong, size: fontSize, color: fg, align: TextAlign.center),
               ),
             ],

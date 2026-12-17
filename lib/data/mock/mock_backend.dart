@@ -82,6 +82,9 @@ class MockBackend {
     return true;
   }
 
+  /// Team of a bracelet, or null for a bracelet the backend does not know.
+  String? teamOf(String braceletId) => _braceletTeam[braceletId];
+
   List<HandIn> handInsFor(String braceletId) =>
       _handIns.values.where((h) => h.braceletId == braceletId).toList()..sort((a, b) => b.at.compareTo(a.at));
 

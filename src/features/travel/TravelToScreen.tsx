@@ -64,7 +64,7 @@ export function TravelToScreen() {
       <Row
         title="Pack list"
         subtitle={`${pack.packed} of ${pack.total} packed`}
-        onPress={() => router.push('/packing')}
+        onPress={() => router.navigate('/packing')}
         left={<IconBox icon={Check} bg={colors.pink} />}
         right={<Icon icon={ArrowRight} />}
       />

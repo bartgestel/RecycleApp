@@ -3,7 +3,7 @@ import { useState } from 'react';
 import { StyleSheet, TextInput, View } from 'react-native';
 
 import { border, colors, typography } from '@/theme';
-import { fontFamily } from '@/theme/fonts';
+import { fontFamily } from '@/theme/fontFamily';
 import { Card, Icon, PressableScale, Text } from '@/ui';
 
 type Props = {
